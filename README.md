@@ -1,0 +1,33 @@
+# Jogo dos Pontinhos
+
+Dots and boxes with a die, for two players sharing a tablet.
+
+Play: https://ribeirolabs.github.io/games-pontinhos/
+
+## Rules
+
+- The board has 7x7 dots (36 boxes, 84 lines).
+- Roll the die, then draw that many lines. A drawn line cannot be undone.
+- Whoever draws the last line of a box owns it. Closing a box gives no extra turn.
+- After the last line of a turn, play passes to the other player automatically.
+- When every line is drawn, the player with more boxes wins. A tie shares first place.
+
+## Development
+
+Needs Node 22.18 or newer.
+
+```sh
+npm install
+npm run dev     # dev server, also reachable from the tablet on the same network
+npm test        # game rules
+npm run build   # type check and production build
+```
+
+- `src/game`: rules as a pure reducer, with tests. Change `DOTS` in `engine.ts` to resize the board, and `--cell` in `index.css` to match.
+- `src/screens`: start, players, game and podium.
+- `src/components`: board, die and title.
+
+## Deploy
+
+Every push to `main` is tested, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+Pages must use "GitHub Actions" as its source (Settings > Pages).

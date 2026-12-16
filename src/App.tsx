@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { otherPlayer, type PlayerIndex } from './game/engine.ts'
+import { INITIAL_PLAYERS } from './game/players.ts'
+import { GameScreen } from './screens/GameScreen.tsx'
+import { PlayersScreen } from './screens/PlayersScreen.tsx'
+import { PodiumScreen } from './screens/PodiumScreen.tsx'
+import { StartScreen } from './screens/StartScreen.tsx'
+
+type Screen =
+  | { name: 'start' }
+  | { name: 'players' }
+  | { name: 'game'; starter: PlayerIndex }
+  | { name: 'podium'; starter: PlayerIndex; scores: readonly [number, number] }
+
+export function App() {
+  const [screen, setScreen] = useState<Screen>({ name: 'start' })
+  const [players, setPlayers] = useState(INITIAL_PLAYERS)
+
+  switch (screen.name) {
+    case 'start':
+      return <StartScreen onStart={() => setScreen({ name: 'players' })} />
+    case 'players':
+      return (
+        <PlayersScreen
+          players={players}
+          onChange={setPlayers}
+          onBack={() => setScreen({ name: 'start' })}
+          onPlay={() => setScreen({ name: 'game', starter: 0 })}
+        />
+      )
+    case 'game':
+      return (
+        <GameScreen
+          players={players}
+          starter={screen.starter}
+          onExit={() => setScreen({ name: 'start' })}
+          onFinish={(scores) => setScreen({ name: 'podium', starter: screen.starter, scores })}
+        />
+      )
+    case 'podium':
+      return (
+        <PodiumScreen
+          players={players}
+          scores={screen.scores}
+          onChangePlayers={() => setScreen({ name: 'players' })}
+          onPlayAgain={() => setScreen({ name: 'game', starter: otherPlayer(screen.starter) })}
+        />
+      )
+  }
+}

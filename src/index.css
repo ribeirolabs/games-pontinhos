@@ -1,0 +1,530 @@
+/*
+ * The design is drawn on an 1180 x 820 frame. 1rem is 10 px of that frame, scaled to
+ * fit the screen, so every size below is the design's size divided by 10.
+ */
+:root {
+  --dark: #22252e;
+  --grey: #eceef2;
+  --line: #e3e6eb;
+  --line-active: #c6cbd6;
+  --cell: 11.2rem;
+  font-size: min(100vw / 118, 100dvh / 82);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  color: var(--dark);
+  background: #ffffff;
+  font-family: 'Lexend Variable', system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 0.4rem solid var(--dark);
+  outline-offset: 0.4rem;
+}
+
+.screen {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.button {
+  height: 10.4rem;
+  padding: 0 7.2rem;
+  border-radius: 5.2rem;
+  font-size: 3.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.button-primary {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.button-primary:disabled {
+  background: #c6cbd6;
+  color: #4a4f5c;
+}
+
+.button-secondary {
+  background: var(--grey);
+  font-weight: 600;
+}
+
+/* Dots, lines and boxes, shared by the title and the board */
+
+.dot,
+.edge,
+.edge-bar,
+.box {
+  position: absolute;
+}
+
+.dot {
+  top: calc(var(--row) * var(--cell) - 1.2rem);
+  left: calc(var(--col) * var(--cell) - 1.2rem);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--dark);
+  pointer-events: none;
+}
+
+/* The tap area is much thicker than the visible bar, and stops short of the dots. */
+.edge {
+  display: block;
+  background: none;
+}
+
+.edge-h {
+  top: calc(var(--row) * var(--cell) - 2.8rem);
+  left: calc(var(--col) * var(--cell) + 2.2rem);
+  width: calc(var(--cell) - 4.4rem);
+  height: 5.6rem;
+}
+
+.edge-v {
+  top: calc(var(--row) * var(--cell) + 2.2rem);
+  left: calc(var(--col) * var(--cell) - 2.8rem);
+  width: 5.6rem;
+  height: calc(var(--cell) - 4.4rem);
+}
+
+.edge-bar {
+  background: var(--line);
+  transition: background 0.15s;
+}
+
+.edge-h .edge-bar {
+  top: 2.2rem;
+  left: -2.2rem;
+  width: var(--cell);
+  height: 1.2rem;
+}
+
+.edge-v .edge-bar {
+  top: -2.2rem;
+  left: 2.2rem;
+  width: 1.2rem;
+  height: var(--cell);
+}
+
+.is-active .edge-bar {
+  background: var(--line-active);
+}
+
+.edge.is-drawn .edge-bar {
+  background: var(--main);
+}
+
+.box {
+  top: calc(var(--row) * var(--cell));
+  left: calc(var(--col) * var(--cell));
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 6.4rem;
+  font-weight: 800;
+}
+
+/* A player's initial inside a closed box */
+
+.initial-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1.2rem solid var(--main);
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.corner-dots span {
+  position: absolute;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: var(--dark);
+  pointer-events: none;
+}
+
+.corner-dots span:nth-child(1) { top: -2.2rem; left: -2.2rem; }
+.corner-dots span:nth-child(2) { top: -2.2rem; right: -2.2rem; }
+.corner-dots span:nth-child(3) { bottom: -2.2rem; left: -2.2rem; }
+.corner-dots span:nth-child(4) { bottom: -2.2rem; right: -2.2rem; }
+
+/* Start */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8.8rem;
+}
+
+.title {
+  position: relative;
+  width: calc(var(--cell) * 9);
+  height: calc(var(--cell) * 2);
+  margin: 0;
+}
+
+/* Players */
+
+.players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.player-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5.6rem;
+  padding-top: 10.4rem;
+  background: var(--tint);
+  transition: background 0.3s;
+}
+
+.initial-input {
+  width: 26rem;
+  height: 26rem;
+}
+
+.initial-input input {
+  width: 100%;
+  height: 100%;
+  background: none;
+  text-align: center;
+  font-size: 15rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.initial-input input:focus {
+  outline: none;
+}
+
+.initial-input:focus-within {
+  box-shadow: 0 0 0 0.6rem var(--dark);
+}
+
+.initial-input input::placeholder {
+  color: var(--ink);
+  opacity: 0.35;
+}
+
+.swatches {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.swatch {
+  width: 7.6rem;
+  height: 7.6rem;
+  border: 0.6rem solid #ffffff;
+  border-radius: 50%;
+}
+
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 0.6rem var(--dark);
+}
+
+.back {
+  position: absolute;
+  top: 3.2rem;
+  left: 3.2rem;
+  display: grid;
+  place-items: center;
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.back svg {
+  width: 3.2rem;
+  height: 3.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play {
+  position: absolute;
+  bottom: 6.4rem;
+  left: 50%;
+  padding: 0 8.4rem;
+  transform: translateX(-50%);
+}
+
+/* Game */
+
+.game {
+  background: var(--tint);
+  transition: background 0.3s;
+}
+
+.board {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76.8rem;
+  height: 76.8rem;
+  padding: 4.8rem;
+  border-radius: 4rem;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.board-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each side fills the space left between the board and the edge of the screen. */
+.side {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc((100vw - 76.8rem) / 2);
+  height: 76.8rem;
+  padding: 0.8rem 0 9.6rem;
+  transform: translateY(-50%);
+}
+
+.side-0 { left: 0; }
+.side-1 { right: 0; }
+
+.side-initial {
+  display: grid;
+  place-items: center;
+  width: 11.2rem;
+  height: 11.2rem;
+  background: var(--main);
+  color: var(--on-main);
+  font-size: 6.8rem;
+  font-weight: 800;
+}
+
+.side-score {
+  margin-top: 1.6rem;
+  color: var(--ink);
+  font-size: 8.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.8rem;
+  margin: auto 0;
+}
+
+.die {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 16.8rem;
+  height: 16.8rem;
+  padding: 2.6rem;
+  border-radius: 3.6rem;
+  background: #ffffff;
+  transition: transform 0.12s;
+}
+
+.die.is-waiting {
+  box-shadow: 0 0 0 1rem var(--main);
+}
+
+.die.is-tilted-left { transform: rotate(-10deg); }
+.die.is-tilted-right { transform: rotate(10deg); }
+
+.pip {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+}
+
+.pip.is-on {
+  background: var(--dark);
+}
+
+.turn-lines {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  height: 4.8rem;
+  color: var(--ink);
+  font-size: 2.4rem;
+  white-space: nowrap;
+}
+
+.stroke {
+  width: 1.2rem;
+  height: 4.8rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+}
+
+.stroke.is-left {
+  background: var(--main);
+}
+
+.exit {
+  position: absolute;
+  bottom: 2.6rem;
+  left: 2.4rem;
+  height: 5.6rem;
+  padding: 0 2.4rem;
+  border-radius: 2.8rem;
+  background: #ffffff;
+  font-size: 2rem;
+  white-space: nowrap;
+}
+
+.exit.is-confirming {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+/* Podium */
+
+.podium {
+  display: flex;
+  flex-direction: column;
+  background: var(--tint);
+}
+
+.podium.is-tie {
+  background: #f3f4f7;
+}
+
+.podium-steps {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.4rem;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.6rem;
+  width: 30rem;
+}
+
+.step-first .initial-box {
+  width: 20rem;
+  height: 20rem;
+  font-size: 12rem;
+}
+
+.step-second .initial-box {
+  width: 15rem;
+  height: 15rem;
+  font-size: 8.8rem;
+}
+
+.step-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  padding-top: 2.8rem;
+  border-radius: 2.8rem 2.8rem 0 0;
+  background: var(--main);
+  color: var(--on-main);
+}
+
+.step-first .step-block { height: 30rem; }
+.step-second .step-block { height: 19rem; }
+
+.step-place {
+  font-size: 9.2rem;
+  font-weight: 800;
+}
+
+.step-score {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.podium-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  height: 19rem;
+  background: #ffffff;
+}
+
+.podium-actions .button {
+  height: 9.6rem;
+  padding: 0 5.2rem;
+  font-size: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
