@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useReducer, useState } from 'react'
 import { Board } from '../components/Board.tsx'
+import { CornerDots } from '../components/CornerDots.tsx'
 import { Die } from '../components/Die.tsx'
+import { Initial } from '../components/Initial.tsx'
 import { canDraw, gameReducer, isGameOver, isTurnDone, newGame, readBoard, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { colorVars } from '../style.ts'
@@ -48,10 +50,13 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
     <main className="screen game" style={colorVars(players[game.current].color)}>
       <Board board={board} players={players} active={canDraw(game)} onDraw={draw} />
       {([0, 1] as const).map((index) => {
-        const { initial, color } = players[index]
+        const { drawing, color } = players[index]
         return (
           <section key={index} className={`side side-${index}`} style={colorVars(color)}>
-            <span className="side-initial">{initial}</span>
+            <div className="initial-box side-initial">
+              <Initial drawing={drawing} />
+              <CornerDots />
+            </div>
             <span className="side-score" aria-label={`${board.scores[index]} quadrados`}>
               {board.scores[index]}
             </span>

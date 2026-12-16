@@ -13,7 +13,8 @@ export interface PlayerColor {
 }
 
 export interface Player {
-  initial: string
+  /** The player's initial, drawn by hand: a PNG data URL, or '' while nothing is drawn. */
+  drawing: string
   color: PlayerColor
 }
 
@@ -32,6 +33,6 @@ export const COLORS: readonly PlayerColor[] = [
 ]
 
 export const INITIAL_PLAYERS: Players = [
-  { initial: '', color: BLUE },
-  { initial: '', color: ORANGE },
+  { drawing: '', color: BLUE },
+  { drawing: '', color: ORANGE },
 ]

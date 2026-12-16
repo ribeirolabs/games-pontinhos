@@ -38,17 +38,13 @@ body {
   text-size-adjust: 100%;
 }
 
-button,
-input {
+button {
   margin: 0;
   padding: 0;
   border: 0;
   color: inherit;
   font: inherit;
   touch-action: manipulation;
-}
-
-button {
   cursor: pointer;
 }
 
@@ -180,22 +176,42 @@ button:disabled {
   border: 1.2rem solid var(--main);
   background: #ffffff;
   color: var(--ink);
-  font-weight: 800;
+}
+
+/* The drawing, masked so it takes the text color. Closed boxes keep it clear of the lines. */
+.initial {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.box .initial {
+  width: calc(100% - 1.2rem);
+  height: calc(100% - 1.2rem);
+}
+
+.corner-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --offset: calc(var(--corner-dot, 3.2rem) / -2 - 0.6rem);
 }
 
 .corner-dots span {
   position: absolute;
-  width: 3.2rem;
-  height: 3.2rem;
+  width: var(--corner-dot, 3.2rem);
+  height: var(--corner-dot, 3.2rem);
   border-radius: 50%;
   background: var(--dark);
   pointer-events: none;
 }
 
-.corner-dots span:nth-child(1) { top: -2.2rem; left: -2.2rem; }
-.corner-dots span:nth-child(2) { top: -2.2rem; right: -2.2rem; }
-.corner-dots span:nth-child(3) { bottom: -2.2rem; left: -2.2rem; }
-.corner-dots span:nth-child(4) { bottom: -2.2rem; right: -2.2rem; }
+.corner-dots span:nth-child(1) { top: var(--offset); left: var(--offset); }
+.corner-dots span:nth-child(2) { top: var(--offset); right: var(--offset); }
+.corner-dots span:nth-child(3) { bottom: var(--offset); left: var(--offset); }
+.corner-dots span:nth-child(4) { bottom: var(--offset); right: var(--offset); }
 
 /* Start */
 
@@ -231,32 +247,57 @@ button:disabled {
   transition: background 0.3s;
 }
 
-.initial-input {
+.initial-pad {
   width: 26rem;
   height: 26rem;
 }
 
-.initial-input input {
+.initial-pad canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: none;
-  text-align: center;
-  font-size: 15rem;
-  user-select: text;
-  -webkit-user-select: text;
+  touch-action: none;
+  cursor: crosshair;
 }
 
-.initial-input input:focus {
-  outline: none;
+.initial-hint {
+  width: 9.6rem;
+  height: 9.6rem;
+  opacity: 0.3;
 }
 
-.initial-input:focus-within {
-  box-shadow: 0 0 0 0.6rem var(--dark);
+.initial-clear {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4.8rem);
+  display: grid;
+  place-items: center;
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--dark);
+  transform: translateY(-50%);
 }
 
-.initial-input input::placeholder {
-  color: var(--ink);
-  opacity: 0.35;
+.initial-hint,
+.initial-clear svg,
+.back svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.initial-hint {
+  stroke-width: 1.6;
+}
+
+.initial-clear svg {
+  width: 3.4rem;
+  height: 3.4rem;
+  stroke-width: 2;
 }
 
 .swatches {
@@ -290,11 +331,7 @@ button:disabled {
 .back svg {
   width: 3.2rem;
   height: 3.2rem;
-  fill: none;
-  stroke: currentColor;
   stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .play {
@@ -339,7 +376,7 @@ button:disabled {
   align-items: center;
   width: calc((100vw - 76.8rem) / 2);
   height: 76.8rem;
-  padding: 0.8rem 0 9.6rem;
+  padding: 1.2rem 0 9.6rem;
   transform: translateY(-50%);
 }
 
@@ -347,18 +384,13 @@ button:disabled {
 .side-1 { right: 0; }
 
 .side-initial {
-  display: grid;
-  place-items: center;
-  width: 11.2rem;
-  height: 11.2rem;
-  background: var(--main);
-  color: var(--on-main);
-  font-size: 6.8rem;
-  font-weight: 800;
+  --corner-dot: 2.4rem;
+  width: 12.4rem;
+  height: 12.4rem;
 }
 
 .side-score {
-  margin-top: 1.6rem;
+  margin-top: 2.4rem;
   color: var(--ink);
   font-size: 8.8rem;
   font-weight: 800;
@@ -472,13 +504,11 @@ button:disabled {
 .step-first .initial-box {
   width: 20rem;
   height: 20rem;
-  font-size: 12rem;
 }
 
 .step-second .initial-box {
   width: 15rem;
   height: 15rem;
-  font-size: 8.8rem;
 }
 
 .step-block {

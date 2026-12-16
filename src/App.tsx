@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { otherPlayer, type PlayerIndex } from './game/engine.ts'
-import { INITIAL_PLAYERS } from './game/players.ts'
+import { loadPlayers, savePlayers } from './game/storage.ts'
 import { GameScreen } from './screens/GameScreen.tsx'
 import { PlayersScreen } from './screens/PlayersScreen.tsx'
 import { PodiumScreen } from './screens/PodiumScreen.tsx'
@@ -14,7 +14,9 @@ type Screen =
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'start' })
-  const [players, setPlayers] = useState(INITIAL_PLAYERS)
+  const [players, setPlayers] = useState(loadPlayers)
+
+  useEffect(() => savePlayers(players), [players])
 
   switch (screen.name) {
     case 'start':

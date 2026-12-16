@@ -4,6 +4,8 @@ Dots and boxes with a die, for two players sharing a tablet.
 
 Play: https://ribeirolabs.github.io/games-pontinhos/
 
+Each player draws their initial by hand. Drawings (PNG) and colors are kept in the browser's local storage.
+
 ## Rules
 
 - The board has 7x7 dots (36 boxes, 84 lines).

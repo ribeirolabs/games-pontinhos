@@ -1,4 +1,5 @@
 import { CornerDots } from '../components/CornerDots.tsx'
+import { Initial } from '../components/Initial.tsx'
 import type { PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { colorVars } from '../style.ts'
@@ -20,11 +21,11 @@ export function PodiumScreen({ players, scores, onChangePlayers, onPlayAgain }: 
       <div className="podium-steps">
         {order.map((index, position) => {
           const first = tie || position === 0
-          const { initial, color } = players[index]
+          const { drawing, color } = players[index]
           return (
             <section key={index} className={`step ${first ? 'step-first' : 'step-second'}`} style={colorVars(color)}>
               <div className="initial-box">
-                {initial}
+                <Initial drawing={drawing} />
                 <CornerDots />
               </div>
               <div className="step-block">

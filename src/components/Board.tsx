@@ -1,6 +1,7 @@
 import { BOXES, DOTS, EDGES, boxId, type Board as BoardData } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { colorVars, gridVars } from '../style.ts'
+import { Initial } from './Initial.tsx'
 
 const cells = (size: number) =>
   Array.from({ length: size * size }, (_, i) => ({ row: Math.floor(i / size), col: i % size }))
@@ -22,10 +23,10 @@ export function Board({ board, players, active, onDraw }: BoardProps) {
         {BOX_CELLS.map(({ row, col }) => {
           const owner = board.boxes.get(boxId(row, col))
           if (owner === undefined) return null
-          const { initial, color } = players[owner]
+          const { drawing, color } = players[owner]
           return (
             <span key={boxId(row, col)} className="box" style={{ ...gridVars(row, col), ...colorVars(color) }}>
-              {initial}
+              <Initial drawing={drawing} />
             </span>
           )
         })}
@@ -39,7 +40,7 @@ export function Board({ board, players, active, onDraw }: BoardProps) {
               type="button"
               className={`edge edge-${orientation}${drawn ? ' is-drawn' : ''}`}
               style={{ ...gridVars(row, col), ...(drawn && colorVars(players[owner].color)) }}
-              aria-label={drawn ? `${label}, de ${players[owner].initial}` : label}
+              aria-label={drawn ? `${label}, do jogador ${owner + 1}` : label}
               disabled={drawn || !active}
               onClick={() => onDraw(id)}
             >
