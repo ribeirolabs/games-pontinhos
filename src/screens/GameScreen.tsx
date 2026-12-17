@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useReducer, useState } from 'react'
 import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
-import { Die } from '../components/Die.tsx'
+import { Dice } from '../components/Dice.tsx'
 import { Initial } from '../components/Initial.tsx'
 import { canDraw, gameReducer, isGameOver, isTurnDone, newGame, readBoard, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
@@ -69,9 +69,9 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
             </span>
             {game.current === index && (
               <div className="turn">
-                <Die value={game.die} onRoll={roll} />
+                <Dice value={game.dice} onRoll={roll} />
                 <div className="turn-lines">
-                  {game.die === null
+                  {game.dice === null
                     ? 'Jogue o dado'
                     : Array.from({ length: game.quota }, (_, i) => (
                         <span key={i} className={i < game.quota - game.drawn ? 'stroke is-left' : 'stroke'} />

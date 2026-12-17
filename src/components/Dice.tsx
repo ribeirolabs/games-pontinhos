@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { rollDie } from '../game/engine.ts'
+import { rollDice } from '../game/engine.ts'
 import { playSound } from '../sound.ts'
 
 const PIPS: Record<number, readonly number[]> = {
@@ -14,13 +14,13 @@ const PIPS: Record<number, readonly number[]> = {
 const SHAKES = 7
 const SHAKE_MS = 90
 
-interface DieProps {
-  /** The rolled face, or null while the die is waiting for a tap. */
+interface DiceProps {
+  /** The rolled face, or null while the dice is waiting for a tap. */
   value: number | null
   onRoll: (value: number) => void
 }
 
-export function Die({ value, onRoll }: DieProps) {
+export function Dice({ value, onRoll }: DiceProps) {
   const [face, setFace] = useState(6)
   const [shake, setShake] = useState(0)
   const rolling = shake > 0
@@ -29,11 +29,11 @@ export function Die({ value, onRoll }: DieProps) {
     if (!rolling) return
     const timer = setTimeout(() => {
       if (shake < SHAKES) {
-        setFace(rollDie())
+        setFace(rollDice())
         setShake(shake + 1)
       } else {
         setShake(0)
-        onRoll(rollDie())
+        onRoll(rollDice())
       }
     }, SHAKE_MS)
     return () => clearTimeout(timer)
@@ -41,7 +41,7 @@ export function Die({ value, onRoll }: DieProps) {
 
   const handleClick = () => {
     playSound('dice')
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) onRoll(rollDie())
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) onRoll(rollDice())
     else setShake(1)
   }
 
@@ -51,7 +51,7 @@ export function Die({ value, onRoll }: DieProps) {
   return (
     <button
       type="button"
-      className={`die${value === null && !rolling ? ' is-waiting' : ''}${tilt}`}
+      className={`dice${value === null && !rolling ? ' is-waiting' : ''}${tilt}`}
       aria-label={value === null ? 'Jogar o dado' : `Dado: ${value}`}
       data-sound="own"
       disabled={value !== null || rolling}

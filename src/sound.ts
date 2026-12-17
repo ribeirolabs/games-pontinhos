@@ -57,7 +57,7 @@ export function playSound(name: SoundName) {
 
 /**
  * Unlocks audio on the first touch and gives every plain button a click.
- * Buttons with their own sound (the die, the board lines) set data-sound="own".
+ * Buttons with their own sound (the dice, the board lines) set data-sound="own".
  */
 export function installSounds() {
   const events = ['pointerdown', 'touchend', 'keydown'] as const

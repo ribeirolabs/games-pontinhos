@@ -1,6 +1,6 @@
 # Jogo dos Pontinhos
 
-Dots and boxes with a die, for two players sharing a tablet.
+Dots and boxes with a dice, for two players sharing a tablet.
 
 Play: https://ribeirolabs.github.io/games-pontinhos/
 
@@ -9,7 +9,7 @@ Each player draws their initial by hand. Drawings (PNG) and colors are kept in t
 ## Rules
 
 - The board has 7x7 dots (36 boxes, 84 lines).
-- Roll the die, then draw that many lines. A drawn line cannot be undone.
+- Roll the dice, then draw that many lines. A drawn line cannot be undone.
 - Whoever draws the last line of a box owns it. Closing a box gives no extra turn.
 - After the last line of a turn, play passes to the other player automatically.
 - When every line is drawn, the player with more boxes wins. A tie shares first place.
@@ -27,7 +27,7 @@ npm run build   # type check and production build
 
 - `src/game`: rules as a pure reducer, with tests. Change `DOTS` in `engine.ts` to resize the board, and `--cell` in `index.css` to match.
 - `src/screens`: start, players, game and podium.
-- `src/components`: board, die and title.
+- `src/components`: board, dice and title.
 - `src/sound.ts` and `public/sounds`: UI sound effects (made with ElevenLabs). Audio unlocks on the first touch, as tablet browsers require.
 
 ## Deploy
