@@ -48,7 +48,8 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
     setConfirmingExit(false)
     if (canDraw(game) && !board.edges.has(edge)) {
       const after = readBoard([...game.moves, { edge, player: game.current }])
-      playSound(total(after.scores) > total(board.scores) ? 'square' : 'line')
+      const closed = total(after.scores) > total(board.scores)
+      playSound(closed ? (game.current === 0 ? 'square-1' : 'square-2') : 'line')
     }
     dispatch({ type: 'draw', edge })
   }

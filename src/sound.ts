@@ -6,54 +6,29 @@
  * with a silent buffer on the first touch.
  */
 
-export type SoundName = 'click' | 'dice' | 'line' | 'square' | 'end'
+/** square-1 and square-2 are the box sounds of player 1 and player 2. */
+export type SoundName = 'click' | 'dice' | 'line' | 'square-1' | 'square-2' | 'end'
 
-/** Files that can play as 'square', picked with the admin control (?admin). */
-export const SQUARE_VARIANTS = ['square', 'square-2', 'square-3'] as const
-export type SquareVariant = (typeof SQUARE_VARIANTS)[number]
+const SOUNDS: readonly SoundName[] = ['click', 'dice', 'line', 'square-1', 'square-2', 'end']
 
-const SQUARE_KEY = 'pontinhos:square-sound'
-const FILES: readonly string[] = ['click', 'dice', 'line', 'end', ...SQUARE_VARIANTS]
-
-const url = (file: string) => `${import.meta.env.BASE_URL}sounds/${file}.mp3`
+const url = (name: SoundName) => `${import.meta.env.BASE_URL}sounds/${name}.mp3`
 
 let context: AudioContext | null = null
-const buffers = new Map<string, AudioBuffer>()
-let squareVariant: SquareVariant = readSquareVariant()
-
-function readSquareVariant(): SquareVariant {
-  try {
-    const saved = localStorage.getItem(SQUARE_KEY)
-    return SQUARE_VARIANTS.find((variant) => variant === saved) ?? 'square'
-  } catch {
-    return 'square'
-  }
-}
-
-export const getSquareVariant = () => squareVariant
-
-export function setSquareVariant(variant: SquareVariant) {
-  squareVariant = variant
-  try {
-    localStorage.setItem(SQUARE_KEY, variant)
-  } catch {
-    // Storage can be blocked; the choice then lasts until the page reloads.
-  }
-}
+const buffers = new Map<SoundName, AudioBuffer>()
 
 function getContext(): AudioContext | null {
   if (context) return context
   if (typeof AudioContext === 'undefined') return null
   context = new AudioContext()
-  for (const file of FILES) void load(context, file)
+  for (const name of SOUNDS) void load(context, name)
   return context
 }
 
-async function load(ctx: AudioContext, file: string) {
+async function load(ctx: AudioContext, name: SoundName) {
   try {
-    const response = await fetch(url(file))
+    const response = await fetch(url(name))
     if (!response.ok) return
-    buffers.set(file, await ctx.decodeAudioData(await response.arrayBuffer()))
+    buffers.set(name, await ctx.decodeAudioData(await response.arrayBuffer()))
   } catch {
     // A missing or undecodable sound just stays silent.
   }
@@ -72,7 +47,7 @@ function unlock() {
 
 export function playSound(name: SoundName) {
   const ctx = getContext()
-  const buffer = buffers.get(name === 'square' ? squareVariant : name)
+  const buffer = buffers.get(name)
   if (!ctx || !buffer) return
   if (ctx.state !== 'running') void ctx.resume()
   const source = ctx.createBufferSource()
