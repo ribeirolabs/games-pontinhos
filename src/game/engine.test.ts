@@ -9,7 +9,7 @@ import {
   isTurnDone,
   newGame,
   readBoard,
-  rollDie,
+  rollDice,
   type GameAction,
   type GameState,
 } from './engine.ts'
@@ -24,12 +24,12 @@ test('a 7x7 dot board has 84 lines', () => {
   assert.equal(new Set(EDGES.map((edge) => edge.id)).size, 84)
 })
 
-test('no line can be drawn before the die is rolled', () => {
+test('no line can be drawn before the dice is rolled', () => {
   const state = newGame(0)
   assert.equal(play(state, draw('h0-0')), state)
 })
 
-test('the die can only be rolled once per turn', () => {
+test('the dice can only be rolled once per turn', () => {
   const state = play(newGame(0), roll(3))
   assert.equal(play(state, roll(6)), state)
 })
@@ -45,7 +45,7 @@ test('the turn passes only after every rolled line is drawn', () => {
   assert.equal(play(halfway, pass), halfway)
   const next = play(halfway, draw('h0-1'), pass)
   assert.equal(next.current, 1)
-  assert.equal(next.die, null)
+  assert.equal(next.dice, null)
 })
 
 test('a box belongs to the player who closes it, with no extra turn', () => {
@@ -70,9 +70,9 @@ test('random games always finish with every box owned', () => {
   for (let i = 0; i < 200; i++) {
     let state = newGame(i % 2 === 0 ? 0 : 1)
     while (!isGameOver(state)) {
-      state = play(state, pass, roll(rollDie()))
+      state = play(state, pass, roll(rollDice()))
       const remaining = EDGES.length - state.moves.length
-      assert.equal(state.quota, Math.min(state.die ?? 0, remaining))
+      assert.equal(state.quota, Math.min(state.dice ?? 0, remaining))
       while (canDraw(state)) {
         state = play(state, draw(EDGES[Math.floor(Math.random() * EDGES.length)]!.id))
       }

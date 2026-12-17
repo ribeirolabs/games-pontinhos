@@ -405,7 +405,7 @@ button:disabled {
   margin: auto 0;
 }
 
-.die {
+.dice {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
@@ -417,12 +417,12 @@ button:disabled {
   transition: transform 0.12s;
 }
 
-.die.is-waiting {
+.dice.is-waiting {
   box-shadow: 0 0 0 1rem var(--main);
 }
 
-.die.is-tilted-left { transform: rotate(-10deg); }
-.die.is-tilted-right { transform: rotate(10deg); }
+.dice.is-tilted-left { transform: rotate(-10deg); }
+.dice.is-tilted-right { transform: rotate(10deg); }
 
 .pip {
   width: 3.2rem;

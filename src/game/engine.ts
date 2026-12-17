@@ -17,8 +17,8 @@ export interface Move {
 export interface GameState {
   moves: readonly Move[]
   current: PlayerIndex
-  /** Face shown by the die, or null while the current player still has to roll. */
-  die: number | null
+  /** Face shown by the dice, or null while the current player still has to roll. */
+  dice: number | null
   /** Lines the current player has to draw this turn. */
   quota: number
   /** Lines already drawn this turn. */
@@ -57,21 +57,21 @@ const boxEdges = (row: number, col: number) => [
 ]
 
 export function newGame(starter: PlayerIndex): GameState {
-  return { moves: [], current: starter, die: null, quota: 0, drawn: 0 }
+  return { moves: [], current: starter, dice: null, quota: 0, drawn: 0 }
 }
 
 export const otherPlayer = (player: PlayerIndex): PlayerIndex => (player === 0 ? 1 : 0)
 export const isGameOver = (state: GameState) => state.moves.length === EDGES.length
-export const isTurnDone = (state: GameState) => state.die !== null && state.drawn === state.quota
+export const isTurnDone = (state: GameState) => state.dice !== null && state.drawn === state.quota
 export const canDraw = (state: GameState) => state.drawn < state.quota
 
 /** Invalid actions return the same state, so a stray double tap is harmless. */
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'roll': {
-      if (state.die !== null || isGameOver(state)) return state
+      if (state.dice !== null || isGameOver(state)) return state
       const remaining = EDGES.length - state.moves.length
-      return { ...state, die: action.value, quota: Math.min(action.value, remaining), drawn: 0 }
+      return { ...state, dice: action.value, quota: Math.min(action.value, remaining), drawn: 0 }
     }
     case 'draw': {
       const taken = state.moves.some((move) => move.edge === action.edge)
@@ -84,7 +84,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'pass':
       if (!isTurnDone(state) || isGameOver(state)) return state
-      return { ...state, current: otherPlayer(state.current), die: null, quota: 0, drawn: 0 }
+      return { ...state, current: otherPlayer(state.current), dice: null, quota: 0, drawn: 0 }
   }
 }
 
@@ -111,4 +111,4 @@ export function readBoard(moves: readonly Move[]): Board {
   return { edges: new Map(moves.map((move) => [move.edge, move.player])), boxes, scores }
 }
 
-export const rollDie = () => 1 + Math.floor(Math.random() * 6)
+export const rollDice = () => 1 + Math.floor(Math.random() * 6)
