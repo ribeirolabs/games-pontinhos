@@ -6,7 +6,7 @@
  * with a silent buffer on the first touch.
  */
 
-/** square-1 is a box closed on its own; square-2 to square-4 play as a streak of boxes grows. */
+/** square-1 to square-4 play for the 1st to 4th (and later) box a player closes in one turn. */
 const FILES = {
   click: 'click.mp3',
   dice: 'dice.mp3',

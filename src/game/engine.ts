@@ -113,19 +113,8 @@ export function readBoard(moves: readonly Move[]): Board {
 
 const boxCount = (moves: readonly Move[]) => readBoard(moves).boxes.size
 
-/**
- * Boxes closed by the last player's unbroken run of box-closing lines, counting from the last line.
- * A line that closes nothing, or a line by the other player, ends the run.
- */
-export function boxStreak(moves: readonly Move[]): number {
-  const player = moves.at(-1)?.player
-  let streak = 0
-  for (let i = moves.length; i > 0 && moves[i - 1]?.player === player; i--) {
-    const closed = boxCount(moves.slice(0, i)) - boxCount(moves.slice(0, i - 1))
-    if (!closed) break
-    streak += closed
-  }
-  return streak
-}
+/** Boxes closed by the last `lines` moves: the current turn's streak when `lines` is the lines drawn this turn. */
+export const boxesClosedBy = (moves: readonly Move[], lines: number) =>
+  boxCount(moves) - boxCount(moves.slice(0, moves.length - lines))
 
 export const rollDice = () => 1 + Math.floor(Math.random() * 6)
