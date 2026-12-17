@@ -111,4 +111,21 @@ export function readBoard(moves: readonly Move[]): Board {
   return { edges: new Map(moves.map((move) => [move.edge, move.player])), boxes, scores }
 }
 
+const boxCount = (moves: readonly Move[]) => readBoard(moves).boxes.size
+
+/**
+ * Boxes closed by the last player's unbroken run of box-closing lines, counting from the last line.
+ * A line that closes nothing, or a line by the other player, ends the run.
+ */
+export function boxStreak(moves: readonly Move[]): number {
+  const player = moves.at(-1)?.player
+  let streak = 0
+  for (let i = moves.length; i > 0 && moves[i - 1]?.player === player; i--) {
+    const closed = boxCount(moves.slice(0, i)) - boxCount(moves.slice(0, i - 1))
+    if (!closed) break
+    streak += closed
+  }
+  return streak
+}
+
 export const rollDice = () => 1 + Math.floor(Math.random() * 6)

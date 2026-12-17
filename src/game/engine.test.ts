@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   BOXES,
+  boxStreak,
   EDGES,
   canDraw,
   gameReducer,
@@ -64,6 +65,16 @@ test('one line can close two boxes', () => {
   const edges = ['h0-0', 'h1-0', 'v0-0', 'h0-1', 'h1-1', 'v0-2']
   const state = play(newGame(0), roll(6), ...edges.map(draw), pass, roll(1), draw('v0-1'))
   assert.deepEqual(readBoard(state.moves).scores, [0, 2])
+})
+
+test('the box streak counts boxes closed by one player in a row', () => {
+  const setup = ['h0-0', 'h1-0', 'v0-0', 'h0-1', 'h1-1', 'h0-2', 'h1-2', 'v0-3'].map((edge) => ({ edge, player: 0 as const }))
+  const by1 = (...edges: string[]) => edges.map((edge) => ({ edge, player: 1 as const }))
+  assert.equal(boxStreak(setup), 0)
+  assert.equal(boxStreak([...setup, ...by1('v0-1')]), 1)
+  assert.equal(boxStreak([...setup, ...by1('v0-1', 'v0-2')]), 3, 'a line closing two boxes adds two')
+  assert.equal(boxStreak([...setup, ...by1('v0-1', 'h6-0', 'v0-2')]), 2, 'a line that closes nothing breaks the run')
+  assert.equal(boxStreak([...setup, ...by1('v0-1'), { edge: 'v0-2', player: 0 }]), 2, "the other player's boxes do not count")
 })
 
 test('random games always finish with every box owned', () => {

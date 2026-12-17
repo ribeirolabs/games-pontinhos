@@ -3,7 +3,7 @@ import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Dice } from '../components/Dice.tsx'
 import { Initial } from '../components/Initial.tsx'
-import { canDraw, gameReducer, isGameOver, isTurnDone, newGame, readBoard, type PlayerIndex } from '../game/engine.ts'
+import { boxStreak, canDraw, gameReducer, isGameOver, isTurnDone, newGame, readBoard, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { playSound } from '../sound.ts'
 import { colorVars } from '../style.ts'
@@ -12,7 +12,6 @@ import { colorVars } from '../style.ts'
 const PASS_MS = 900
 const FINISH_MS = 1600
 
-const total = (scores: readonly [number, number]) => scores[0] + scores[1]
 
 interface GameScreenProps {
   players: Players
@@ -47,9 +46,8 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
   const draw = (edge: string) => {
     setConfirmingExit(false)
     if (canDraw(game) && !board.edges.has(edge)) {
-      const after = readBoard([...game.moves, { edge, player: game.current }])
-      const closed = total(after.scores) > total(board.scores)
-      playSound(closed ? (game.current === 0 ? 'square-1' : 'square-2') : 'line')
+      const streak = boxStreak([...game.moves, { edge, player: game.current }])
+      playSound(streak ? `square-${Math.min(streak, 4) as 1 | 2 | 3 | 4}` : 'line')
     }
     dispatch({ type: 'draw', edge })
   }
