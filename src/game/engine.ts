@@ -111,4 +111,10 @@ export function readBoard(moves: readonly Move[]): Board {
   return { edges: new Map(moves.map((move) => [move.edge, move.player])), boxes, scores }
 }
 
+const boxCount = (moves: readonly Move[]) => readBoard(moves).boxes.size
+
+/** Boxes closed by the last `lines` moves: the current turn's streak when `lines` is the lines drawn this turn. */
+export const boxesClosedBy = (moves: readonly Move[], lines: number) =>
+  boxCount(moves) - boxCount(moves.slice(0, moves.length - lines))
+
 export const rollDice = () => 1 + Math.floor(Math.random() * 6)

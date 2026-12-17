@@ -6,12 +6,23 @@
  * with a silent buffer on the first touch.
  */
 
-/** square-1 and square-2 are the box sounds of player 1 and player 2. */
-export type SoundName = 'click' | 'dice' | 'line' | 'square-1' | 'square-2' | 'end'
+/** square-1 to square-4 play for the 1st to 4th (and later) box a player closes in one turn. */
+const FILES = {
+  click: 'click.mp3',
+  dice: 'dice.mp3',
+  line: 'line.mp3',
+  'square-1': 'square-1.mp3',
+  'square-2': 'square-2.wav',
+  'square-3': 'square-3.wav',
+  'square-4': 'square-4.wav',
+  end: 'end.mp3',
+} as const
 
-const SOUNDS: readonly SoundName[] = ['click', 'dice', 'line', 'square-1', 'square-2', 'end']
+export type SoundName = keyof typeof FILES
 
-const url = (name: SoundName) => `${import.meta.env.BASE_URL}sounds/${name}.mp3`
+const SOUNDS = Object.keys(FILES) as SoundName[]
+
+const url = (name: SoundName) => `${import.meta.env.BASE_URL}sounds/${FILES[name]}`
 
 let context: AudioContext | null = null
 const buffers = new Map<SoundName, AudioBuffer>()
