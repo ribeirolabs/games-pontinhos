@@ -41,6 +41,7 @@ export function Board({ board, players, active, onDraw }: BoardProps) {
               className={`edge edge-${orientation}${drawn ? ' is-drawn' : ''}`}
               style={{ ...gridVars(row, col), ...(drawn && colorVars(players[owner].color)) }}
               aria-label={drawn ? `${label}, do jogador ${owner + 1}` : label}
+              data-sound="own"
               disabled={drawn || !active}
               onClick={() => onDraw(id)}
             >
