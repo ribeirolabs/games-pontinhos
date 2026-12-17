@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { rollDie } from '../game/engine.ts'
+import { playSound } from '../sound.ts'
 
 const PIPS: Record<number, readonly number[]> = {
   1: [4],
@@ -39,6 +40,7 @@ export function Die({ value, onRoll }: DieProps) {
   }, [rolling, shake, onRoll])
 
   const handleClick = () => {
+    playSound('dice')
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) onRoll(rollDie())
     else setShake(1)
   }
@@ -51,6 +53,7 @@ export function Die({ value, onRoll }: DieProps) {
       type="button"
       className={`die${value === null && !rolling ? ' is-waiting' : ''}${tilt}`}
       aria-label={value === null ? 'Jogar o dado' : `Dado: ${value}`}
+      data-sound="own"
       disabled={value !== null || rolling}
       onClick={handleClick}
     >

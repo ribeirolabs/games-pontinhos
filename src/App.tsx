@@ -5,6 +5,7 @@ import { GameScreen } from './screens/GameScreen.tsx'
 import { PlayersScreen } from './screens/PlayersScreen.tsx'
 import { PodiumScreen } from './screens/PodiumScreen.tsx'
 import { StartScreen } from './screens/StartScreen.tsx'
+import { playSound } from './sound.ts'
 
 type Screen =
   | { name: 'start' }
@@ -36,7 +37,10 @@ export function App() {
           players={players}
           starter={screen.starter}
           onExit={() => setScreen({ name: 'start' })}
-          onFinish={(scores) => setScreen({ name: 'podium', starter: screen.starter, scores })}
+          onFinish={(scores) => {
+            playSound('end')
+            setScreen({ name: 'podium', starter: screen.starter, scores })
+          }}
         />
       )
     case 'podium':

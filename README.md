@@ -28,6 +28,7 @@ npm run build   # type check and production build
 - `src/game`: rules as a pure reducer, with tests. Change `DOTS` in `engine.ts` to resize the board, and `--cell` in `index.css` to match.
 - `src/screens`: start, players, game and podium.
 - `src/components`: board, die and title.
+- `src/sound.ts` and `public/sounds`: UI sound effects (made with ElevenLabs). Audio unlocks on the first touch, as tablet browsers require.
 
 ## Deploy
 
