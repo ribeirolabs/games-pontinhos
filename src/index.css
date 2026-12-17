@@ -362,6 +362,8 @@ button:disabled {
 }
 
 .board-grid {
+  /* The board's 67.2rem inside, split into BOXES cells (5 for the 6x6 dot board). */
+  --cell: calc(67.2rem / 5);
   position: relative;
   width: 100%;
   height: 100%;
