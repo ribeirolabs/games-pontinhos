@@ -20,9 +20,9 @@ const draw = (edge: string): GameAction => ({ type: 'draw', edge })
 const roll = (value: number): GameAction => ({ type: 'roll', value })
 const pass: GameAction = { type: 'pass' }
 
-test('a 7x7 dot board has 84 lines', () => {
-  assert.equal(EDGES.length, 84)
-  assert.equal(new Set(EDGES.map((edge) => edge.id)).size, 84)
+test('a 6x6 dot board has 60 lines', () => {
+  assert.equal(EDGES.length, 60)
+  assert.equal(new Set(EDGES.map((edge) => edge.id)).size, 60)
 })
 
 test('no line can be drawn before the dice is rolled', () => {
@@ -70,10 +70,10 @@ test('one line can close two boxes', () => {
 test('the streak counts every box closed in the turn, even with empty lines between', () => {
   const setup = ['h0-0', 'h1-0', 'v0-0', 'h0-1', 'h1-1', 'h0-2', 'h1-2', 'v0-3'].map((edge) => ({ edge, player: 0 as const }))
   const turn = (...edges: string[]) => [...setup, ...edges.map((edge) => ({ edge, player: 1 as const }))]
-  assert.equal(boxesClosedBy(turn('h6-0'), 1), 0)
+  assert.equal(boxesClosedBy(turn('h5-0'), 1), 0)
   assert.equal(boxesClosedBy(turn('v0-1'), 1), 1)
-  assert.equal(boxesClosedBy(turn('v0-1', 'h6-0', 'v0-2'), 3), 3, 'an empty line does not break it, and two boxes at once add two')
-  assert.equal(boxesClosedBy(turn('v0-1', 'h6-0', 'v0-2'), 1), 2, 'only the turn counts')
+  assert.equal(boxesClosedBy(turn('v0-1', 'h5-0', 'v0-2'), 3), 3, 'an empty line does not break it, and two boxes at once add two')
+  assert.equal(boxesClosedBy(turn('v0-1', 'h5-0', 'v0-2'), 1), 2, 'only the turn counts')
 })
 
 test('random games always finish with every box owned', () => {
@@ -90,6 +90,7 @@ test('random games always finish with every box owned', () => {
     }
     const [a, b] = readBoard(state.moves).scores
     assert.equal(a + b, BOXES * BOXES)
+    assert.notEqual(a, b, 'an odd number of boxes cannot be split evenly')
     assert.equal(play(state, pass), state)
   }
 })

@@ -30,8 +30,8 @@ export type GameAction =
   | { type: 'draw'; edge: string }
   | { type: 'pass' }
 
-/** The board has DOTS x DOTS dots. */
-export const DOTS = 7
+/** The board has DOTS x DOTS dots. 6 gives 25 boxes: an odd count, so a game can never end in a tie. */
+export const DOTS = 6
 export const BOXES = DOTS - 1
 
 const edgeId = (orientation: Orientation, row: number, col: number) => `${orientation}${row}-${col}`

@@ -8,11 +8,11 @@ Each player draws their initial by hand. Drawings (PNG) and colors are kept in t
 
 ## Rules
 
-- The board has 7x7 dots (36 boxes, 84 lines).
+- The board has 6x6 dots (25 boxes, 60 lines). The odd number of boxes means a game can never end in a tie.
 - Roll the dice, then draw that many lines. A drawn line cannot be undone.
 - Whoever draws the last line of a box owns it. Closing a box gives no extra turn.
 - After the last line of a turn, play passes to the other player automatically.
-- When every line is drawn, the player with more boxes wins. A tie shares first place.
+- When every line is drawn, the player with more boxes wins.
 
 ## Development
 
@@ -25,7 +25,7 @@ npm test        # game rules
 npm run build   # type check and production build
 ```
 
-- `src/game`: rules as a pure reducer, with tests. Change `DOTS` in `engine.ts` to resize the board, and `--cell` in `index.css` to match.
+- `src/game`: rules as a pure reducer, with tests. Change `DOTS` in `engine.ts` to resize the board, and `--cell` on `.board-grid` in `index.css` to match. Keep the box count odd so there are no ties.
 - `src/screens`: start, players, game and podium.
 - `src/components`: board, dice and title.
 - `src/sound.ts` and `public/sounds`: UI sound effects (made with ElevenLabs). Audio unlocks on the first touch, as tablet browsers require.
