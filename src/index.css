@@ -89,6 +89,10 @@ button:disabled {
   font-weight: 600;
 }
 
+.button-secondary:disabled {
+  color: #8d93a1;
+}
+
 /* Dots, lines and boxes, shared by the title and the board */
 
 .dot,
@@ -656,6 +660,16 @@ button:disabled {
   margin: 0;
   color: var(--ink);
   font-size: 3rem;
+}
+
+.lobby-link {
+  margin: 0;
+  font-size: 2.4rem;
+}
+
+.lobby-link span {
+  user-select: all;
+  -webkit-user-select: all;
 }
 
 .lobby-code {

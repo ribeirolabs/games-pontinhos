@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Dice } from '../components/Dice.tsx'
@@ -33,6 +33,9 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
     onRoll()
   }
 
+  const canRoll = myTurn && game.dice === null
+  useSpaceKey(canRoll, roll)
+
   const draw = (edge: string) => {
     setConfirmingExit(false)
     onDraw(edge)
@@ -59,7 +62,7 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
                   value={rolling ? null : game.dice}
                   face={face}
                   shake={shake}
-                  canRoll={myTurn && game.dice === null}
+                  canRoll={canRoll}
                   onRoll={roll}
                 />
                 <div className="turn-lines">
@@ -90,6 +93,22 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
       </button>
     </main>
   )
+}
+
+/** While `active`, the space bar does this instead of pressing the focused button. */
+function useSpaceKey(active: boolean, onPress: () => void) {
+  const press = useEffectEvent(onPress)
+  useEffect(() => {
+    if (!active) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || event.ctrlKey || event.metaKey || event.altKey) return
+      event.preventDefault()
+      // Held down from before the turn started, it isn't a new press.
+      if (!event.repeat) press()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [active])
 }
 
 /** Every new line is heard, whoever drew it. Coming back to a game in progress is silent. */
