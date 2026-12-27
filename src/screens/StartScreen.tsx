@@ -1,12 +1,25 @@
 import { Title } from '../components/Title.tsx'
 
-export function StartScreen({ onStart }: { onStart: () => void }) {
+interface StartScreenProps {
+  onStart: () => void
+  /** Missing when this copy of the game has no room server. */
+  onOnline?: (() => void) | undefined
+}
+
+export function StartScreen({ onStart, onOnline }: StartScreenProps) {
   return (
     <main className="screen start">
       <Title />
-      <button type="button" className="button button-primary" onClick={onStart}>
-        Começar
-      </button>
+      <div className="start-actions">
+        <button type="button" className="button button-primary" onClick={onStart}>
+          {onOnline ? 'Neste tablet' : 'Começar'}
+        </button>
+        {onOnline && (
+          <button type="button" className="button button-secondary" onClick={onOnline}>
+            Online
+          </button>
+        )}
+      </div>
     </main>
   )
 }

@@ -1,61 +1,49 @@
-import { useCallback, useEffect, useEffectEvent, useMemo, useReducer, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Dice } from '../components/Dice.tsx'
 import { Initial } from '../components/Initial.tsx'
-import { boxesClosedBy, canDraw, gameReducer, isGameOver, isTurnDone, newGame, readBoard, type PlayerIndex } from '../game/engine.ts'
+import { useDiceRoll } from '../components/useDiceRoll.ts'
+import { boxesClosedBy, canDraw, readBoard, type GameState, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { playSound } from '../sound.ts'
 import { colorVars } from '../style.ts'
 
-/** Pauses that let the players see the last line before the screen changes. */
-const PASS_MS = 900
-const FINISH_MS = 1600
-
-
 interface GameScreenProps {
+  game: GameState
   players: Players
-  starter: PlayerIndex
+  /** The player on this device, or null when both share it. */
+  me: PlayerIndex | null
+  /** Something the players should know, such as a lost signal. */
+  notice?: string | undefined
+  onRoll: () => void
+  onDraw: (edge: string) => void
   onExit: () => void
-  onFinish: (scores: readonly [number, number]) => void
 }
 
-export function GameScreen({ players, starter, onExit, onFinish }: GameScreenProps) {
-  const [game, dispatch] = useReducer(gameReducer, starter, newGame)
+export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }: GameScreenProps) {
   const [confirmingExit, setConfirmingExit] = useState(false)
   const board = useMemo(() => readBoard(game.moves), [game.moves])
-  const turnDone = isTurnDone(game)
-  const gameOver = isGameOver(game)
+  const { face, shake, rolling } = useDiceRoll(game.dice)
+  const myTurn = me === null || me === game.current
+  useMoveSounds(game)
 
-  const endTurn = useEffectEvent(() => {
-    if (gameOver) onFinish(board.scores)
-    else dispatch({ type: 'pass' })
-  })
-
-  useEffect(() => {
-    if (!turnDone) return
-    const timer = setTimeout(() => endTurn(), gameOver ? FINISH_MS : PASS_MS)
-    return () => clearTimeout(timer)
-  }, [turnDone, gameOver])
-
-  const roll = useCallback((value: number) => {
+  const roll = () => {
     setConfirmingExit(false)
-    dispatch({ type: 'roll', value })
-  }, [])
+    onRoll()
+  }
+
+  const canRoll = myTurn && game.dice === null
+  useSpaceKey(canRoll, roll)
 
   const draw = (edge: string) => {
     setConfirmingExit(false)
-    if (canDraw(game) && !board.edges.has(edge)) {
-      const streak = boxesClosedBy([...game.moves, { edge, player: game.current }], game.drawn + 1)
-      const closed = streak > boxesClosedBy(game.moves, game.drawn)
-      playSound(closed ? `square-${Math.min(streak, 4) as 1 | 2 | 3 | 4}` : 'line')
-    }
-    dispatch({ type: 'draw', edge })
+    onDraw(edge)
   }
 
   return (
     <main className="screen game" style={colorVars(players[game.current].color)}>
-      <Board board={board} players={players} active={canDraw(game)} onDraw={draw} />
+      <Board board={board} players={players} active={myTurn && !rolling && canDraw(game)} onDraw={draw} />
       {([0, 1] as const).map((index) => {
         const { drawing, color } = players[index]
         return (
@@ -67,12 +55,21 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
             <span className="side-score" aria-label={`${board.scores[index]} quadrados`}>
               {board.scores[index]}
             </span>
+            {me === index && <span className="side-me">Você</span>}
             {game.current === index && (
               <div className="turn">
-                <Dice value={game.dice} onRoll={roll} />
+                <Dice
+                  value={rolling ? null : game.dice}
+                  face={face}
+                  shake={shake}
+                  canRoll={canRoll}
+                  onRoll={roll}
+                />
                 <div className="turn-lines">
-                  {game.dice === null
-                    ? 'Jogue o dado'
+                  {game.dice === null || rolling
+                    ? myTurn
+                      ? 'Jogue o dado'
+                      : 'Espere a vez'
                     : Array.from({ length: game.quota }, (_, i) => (
                         <span key={i} className={i < game.quota - game.drawn ? 'stroke is-left' : 'stroke'} />
                       ))}
@@ -82,6 +79,11 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
           </section>
         )
       })}
+      {notice && (
+        <p className="notice" role="status">
+          {notice}
+        </p>
+      )}
       <button
         type="button"
         className={`exit${confirmingExit ? ' is-confirming' : ''}`}
@@ -91,4 +93,33 @@ export function GameScreen({ players, starter, onExit, onFinish }: GameScreenPro
       </button>
     </main>
   )
+}
+
+/** While `active`, the space bar does this instead of pressing the focused button. */
+function useSpaceKey(active: boolean, onPress: () => void) {
+  const press = useEffectEvent(onPress)
+  useEffect(() => {
+    if (!active) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || event.ctrlKey || event.metaKey || event.altKey) return
+      event.preventDefault()
+      // Held down from before the turn started, it isn't a new press.
+      if (!event.repeat) press()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [active])
+}
+
+/** Every new line is heard, whoever drew it. Coming back to a game in progress is silent. */
+function useMoveSounds({ moves, drawn }: GameState) {
+  const heard = useRef(moves.length)
+  useEffect(() => {
+    const isNext = moves.length === heard.current + 1
+    heard.current = moves.length
+    if (!isNext) return
+    const streak = boxesClosedBy(moves, drawn)
+    const closed = streak > boxesClosedBy(moves.slice(0, -1), drawn - 1)
+    playSound(closed ? `square-${Math.min(streak, 4) as 1 | 2 | 3 | 4}` : 'line')
+  }, [moves, drawn])
 }

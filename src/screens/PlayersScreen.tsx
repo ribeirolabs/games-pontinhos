@@ -1,6 +1,8 @@
+import { BackButton } from '../components/BackButton.tsx'
 import { InitialPad } from '../components/InitialPad.tsx'
+import { Swatches } from '../components/Swatches.tsx'
 import { otherPlayer, type PlayerIndex } from '../game/engine.ts'
-import { COLORS, type Player, type Players } from '../game/players.ts'
+import type { Player, Players } from '../game/players.ts'
 import { colorVars } from '../style.ts'
 
 interface PlayersScreenProps {
@@ -32,27 +34,11 @@ export function PlayersScreen({ players, onChange, onBack, onPlay }: PlayersScre
               color={player.color}
               onChange={(drawing) => update(index, { drawing })}
             />
-            <div className="swatches">
-              {COLORS.filter((color) => color !== taken).map((color) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  className="swatch"
-                  style={{ background: color.main }}
-                  aria-label={color.name}
-                  aria-pressed={color === player.color}
-                  onClick={() => update(index, { color })}
-                />
-              ))}
-            </div>
+            <Swatches color={player.color} taken={taken} onPick={(color) => update(index, { color })} />
           </section>
         )
       })}
-      <button type="button" className="back" aria-label="Voltar" onClick={onBack}>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
-      </button>
+      <BackButton onClick={onBack} />
       <button
         type="button"
         className="button button-primary play"

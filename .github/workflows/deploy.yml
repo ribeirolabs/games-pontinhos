@@ -21,7 +21,10 @@ jobs:
       - name: Install dependencies
         run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm test
+      # The room server's address. It is public, not a secret. Empty hides the online button.
       - run: npm run build
+        env:
+          VITE_SERVER_URL: https://pontinhos.ribeirolabs.games
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

@@ -117,4 +117,4 @@ const boxCount = (moves: readonly Move[]) => readBoard(moves).boxes.size
 export const boxesClosedBy = (moves: readonly Move[], lines: number) =>
   boxCount(moves) - boxCount(moves.slice(0, moves.length - lines))
 
-export const rollDice = () => 1 + Math.floor(Math.random() * 6)
+export const rollDice = (random: () => number = Math.random) => 1 + Math.floor(random() * 6)
