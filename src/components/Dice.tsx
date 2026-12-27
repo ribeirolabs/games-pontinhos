@@ -28,6 +28,7 @@ export function Dice({ value, face, shake, canRoll, onRoll }: DiceProps) {
       type="button"
       className={`dice${canRoll ? ' is-waiting' : ''}${tilt}`}
       aria-label={value === null ? 'Jogar o dado' : `Dado: ${value}`}
+      aria-keyshortcuts="Space"
       data-sound="own"
       disabled={!canRoll}
       onClick={onRoll}

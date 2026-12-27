@@ -6,6 +6,7 @@ import { Initial } from '../components/Initial.tsx'
 import { otherPlayer, readBoard, type PlayerIndex } from '../game/engine.ts'
 import { COLORS, INITIAL_PLAYERS, type Player, type Players } from '../game/players.ts'
 import { packDrawing, unpackDrawing } from '../online/drawingImage.ts'
+import { invite, type InviteResult } from '../online/invite.ts'
 import { roomLink, SERVER } from '../online/link.ts'
 import { problemText } from '../online/problems.ts'
 import { room as rules, type Person, type RoomAction, type RoomState } from '../online/room.ts'
@@ -137,6 +138,8 @@ function usePlayer(person: Person | undefined, fallback: Player): Player {
   )
 }
 
+const COPIED_MS = 2500
+
 interface LobbyProps {
   code: string
   me: Player
@@ -146,20 +149,15 @@ interface LobbyProps {
 
 /** Waiting for the other player. The match starts by itself when they arrive. */
 function Lobby({ code, me, lost, onExit }: LobbyProps) {
-  const [copied, setCopied] = useState(false)
+  const [result, setResult] = useState<InviteResult>()
+  const url = roomLink(code)
 
-  const share = async () => {
-    const url = roomLink(code)
-    try {
-      if (navigator.share) await navigator.share({ title: 'Jogo dos Pontinhos', url })
-      else {
-        await navigator.clipboard.writeText(url)
-        setCopied(true)
-      }
-    } catch {
-      // Closed without sharing, or not allowed: the code on screen still works.
-    }
-  }
+  // Back to "Convidar" after a while, so that copying again shows again.
+  useEffect(() => {
+    if (result !== 'copied') return
+    const timer = setTimeout(() => setResult(undefined), COPIED_MS)
+    return () => clearTimeout(timer)
+  }, [result])
 
   return (
     <main className="screen lobby" style={colorVars(me.color)}>
@@ -181,9 +179,14 @@ function Lobby({ code, me, lost, onExit }: LobbyProps) {
           <span key={i}>{letter}</span>
         ))}
       </div>
-      <button type="button" className="button button-primary" onClick={share}>
-        {copied ? 'Link copiado' : 'Convidar'}
+      <button type="button" className="button button-primary" onClick={async () => setResult(await invite(url))}>
+        {result === 'copied' ? 'Link copiado!' : 'Convidar'}
       </button>
+      {result === 'failed' && (
+        <p className="lobby-link" role="status">
+          Copie o link: <span>{url}</span>
+        </p>
+      )}
       <BackButton onClick={onExit} />
     </main>
   )

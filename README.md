@@ -9,7 +9,7 @@ Each player draws their initial by hand. Drawings (PNG) and colors are kept in t
 ## Rules
 
 - The board has 6x6 dots (25 boxes, 60 lines). The odd number of boxes means a game can never end in a tie.
-- Roll the dice, then draw that many lines. A drawn line cannot be undone.
+- Roll the dice (tap it, or press space on a keyboard), then draw that many lines. A drawn line cannot be undone.
 - Whoever draws the last line of a box owns it. Closing a box gives no extra turn.
 - After the last line of a turn, play passes to the other player automatically.
 - When every line is drawn, the player with more boxes wins.
