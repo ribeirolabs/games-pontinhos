@@ -913,25 +913,59 @@ button:disabled {
     grid-template-rows: 1fr 1fr;
   }
 
+  /* One column, with everything as wide as the buttons. */
   .room-door {
+    align-items: stretch;
+    gap: 3.2rem;
+    width: 62rem;
+    margin: 0 auto;
     padding-bottom: var(--safe-bottom);
+    text-align: center;
   }
 
-  .room-or,
-  .room-problem {
+  .room-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .room-or {
     font-size: 3.2rem;
   }
 
+  /* Under the drawing and above the code, the two things it can be about. */
   .room-problem {
-    min-height: 3.2rem;
-  }
-
-  .lobby-status {
+    position: absolute;
+    right: 0;
+    bottom: calc(50% + 4rem);
+    left: 0;
     font-size: 3.4rem;
   }
 
+  .lobby {
+    gap: 5.2rem;
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .lobby-status {
+    font-size: 3.6rem;
+  }
+
+  .lobby-code {
+    gap: 2rem;
+  }
+
+  .lobby-code span {
+    width: 14rem;
+    height: 14rem;
+    font-size: 9rem;
+  }
+
+  .lobby .button {
+    width: 62rem;
+  }
+
   .lobby-link {
-    max-width: 74rem;
+    max-width: 70rem;
     font-size: 3rem;
     line-height: 1.4;
     text-align: center;
