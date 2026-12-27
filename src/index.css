@@ -638,7 +638,6 @@ button:disabled {
   width: 40rem;
   height: 40rem;
   border-radius: 4rem;
-  background: #ffffff;
   fill: var(--dark);
 }
 

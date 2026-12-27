@@ -1,9 +1,8 @@
-import { useRoom } from '@ribeirolabs/multiplayer/react'
+import { QrCode, useRoom } from '@ribeirolabs/multiplayer/react'
 import { useEffect, useMemo, useState } from 'react'
 import { BackButton } from '../components/BackButton.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Initial } from '../components/Initial.tsx'
-import { QrCode } from '../components/QrCode.tsx'
 import { otherPlayer, readBoard, type PlayerIndex } from '../game/engine.ts'
 import { COLORS, INITIAL_PLAYERS, type Player, type Players } from '../game/players.ts'
 import { packDrawing, unpackDrawing } from '../online/drawingImage.ts'
@@ -190,7 +189,7 @@ function Lobby({ code, me, lost, onExit }: LobbyProps) {
           </p>
         )}
       </div>
-      <QrCode text={url} label="QR Code para entrar na sala" />
+      <QrCode className="qr-code" text={url} aria-label="QR Code para entrar na sala" />
       <BackButton onClick={onExit} />
     </main>
   )
