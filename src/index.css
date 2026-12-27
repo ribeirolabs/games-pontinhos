@@ -842,10 +842,17 @@ button:disabled {
     font-size: 2.8rem;
   }
 
+  /* One dice for both players: each side is half of the screen, so this is its middle. */
   .turn {
+    position: relative;
+    left: 25vw;
     grid-column: 1 / -1;
     gap: 2.4rem;
     margin: 0;
+  }
+
+  .side-1 .turn {
+    left: -25vw;
   }
 
   .turn-lines {
