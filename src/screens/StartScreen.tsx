@@ -12,7 +12,7 @@ export function StartScreen({ onStart, onOnline }: StartScreenProps) {
       <Title />
       <div className="start-actions">
         <button type="button" className="button button-primary" onClick={onStart}>
-          {onOnline ? 'Neste tablet' : 'Começar'}
+          {onOnline ? 'Neste aparelho' : 'Começar'}
         </button>
         {onOnline && (
           <button type="button" className="button button-secondary" onClick={onOnline}>

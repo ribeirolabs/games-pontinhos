@@ -1,6 +1,6 @@
 # Jogo dos Pontinhos
 
-Dots and boxes with a dice, for two players sharing a tablet, or online with one device each.
+Dots and boxes with a dice, for two players sharing a tablet or phone, or online with one device each. Works in landscape and portrait.
 
 Play: https://ribeirolabs.github.io/games-pontinhos/
 
@@ -41,6 +41,7 @@ npm run dev:server   # rooms on this computer, beside `npm run dev`. Needs dist/
 - `server` and `wrangler.jsonc`: the Worker.
 - `src/screens`: start, players, game, podium, and the online screens.
 - `src/components`: board, dice and title.
+- `src/index.css`: sizes are in `rem`, scaled so the design always fits the screen. Portrait has its own section at the end.
 - `src/sound.ts` and `public/sounds`: UI sound effects (made with ElevenLabs). Audio unlocks on the first touch, as tablet browsers require.
 
 ## Deploy
