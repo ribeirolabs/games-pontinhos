@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^5.2.0",
-    "@ribeirolabs/multiplayer": "https://github.com/ribeirolabs/multiplayer/releases/download/v0.1.1/ribeirolabs-multiplayer-0.1.1.tgz",
+    "@ribeirolabs/multiplayer": "^0.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
