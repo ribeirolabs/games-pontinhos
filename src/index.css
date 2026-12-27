@@ -618,6 +618,7 @@ button:disabled {
 }
 
 .lobby,
+.lobby-room,
 .message {
   display: flex;
   flex-direction: column;
@@ -627,7 +628,18 @@ button:disabled {
 }
 
 .lobby {
+  flex-direction: row;
+  gap: 6rem;
   background: var(--tint);
+}
+
+.qr-code {
+  flex: none;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 4rem;
+  background: #ffffff;
+  fill: var(--dark);
 }
 
 .message p {
@@ -663,8 +675,12 @@ button:disabled {
 }
 
 .lobby-link {
+  max-width: 50rem;
   margin: 0;
   font-size: 2.4rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .lobby-link span {
@@ -942,8 +958,14 @@ button:disabled {
   }
 
   .lobby {
-    gap: 5.2rem;
-    padding-bottom: var(--safe-bottom);
+    flex-direction: column;
+    gap: 4.4rem;
+    padding: var(--safe-top) 0 var(--safe-bottom);
+  }
+
+  .qr-code {
+    width: 40rem;
+    height: 40rem;
   }
 
   .lobby-status {
@@ -967,9 +989,6 @@ button:disabled {
   .lobby-link {
     max-width: 70rem;
     font-size: 3rem;
-    line-height: 1.4;
-    text-align: center;
-    overflow-wrap: anywhere;
   }
 }
 

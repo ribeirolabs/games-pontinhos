@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BackButton } from '../components/BackButton.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Initial } from '../components/Initial.tsx'
+import { QrCode } from '../components/QrCode.tsx'
 import { otherPlayer, readBoard, type PlayerIndex } from '../game/engine.ts'
 import { COLORS, INITIAL_PLAYERS, type Player, type Players } from '../game/players.ts'
 import { packDrawing, unpackDrawing } from '../online/drawingImage.ts'
@@ -161,32 +162,35 @@ function Lobby({ code, me, lost, onExit }: LobbyProps) {
 
   return (
     <main className="screen lobby" style={colorVars(me.color)}>
-      <div className="lobby-players">
-        <div className="initial-box">
-          <Initial drawing={me.drawing} />
-          <CornerDots />
+      <div className="lobby-room">
+        <div className="lobby-players">
+          <div className="initial-box">
+            <Initial drawing={me.drawing} />
+            <CornerDots />
+          </div>
+          <div className="initial-box is-empty" aria-hidden="true">
+            <span>?</span>
+            <CornerDots />
+          </div>
         </div>
-        <div className="initial-box is-empty" aria-hidden="true">
-          <span>?</span>
-          <CornerDots />
-        </div>
-      </div>
-      <p className="lobby-status" role="status">
-        {lost ? 'Sem conexão. Tentando de novo…' : 'Esperando o outro jogador…'}
-      </p>
-      <div className="lobby-code" role="img" aria-label={`Código da sala: ${[...code].join(' ')}`}>
-        {[...code].map((letter, i) => (
-          <span key={i}>{letter}</span>
-        ))}
-      </div>
-      <button type="button" className="button button-primary" onClick={async () => setResult(await invite(url))}>
-        {result === 'copied' ? 'Link copiado!' : 'Convidar'}
-      </button>
-      {result === 'failed' && (
-        <p className="lobby-link" role="status">
-          Copie o link: <span>{url}</span>
+        <p className="lobby-status" role="status">
+          {lost ? 'Sem conexão. Tentando de novo…' : 'Esperando o outro jogador…'}
         </p>
-      )}
+        <div className="lobby-code" role="img" aria-label={`Código da sala: ${[...code].join(' ')}`}>
+          {[...code].map((letter, i) => (
+            <span key={i}>{letter}</span>
+          ))}
+        </div>
+        <button type="button" className="button button-primary" onClick={async () => setResult(await invite(url))}>
+          {result === 'copied' ? 'Link copiado!' : 'Convidar'}
+        </button>
+        {result === 'failed' && (
+          <p className="lobby-link" role="status">
+            Copie o link: <span>{url}</span>
+          </p>
+        )}
+      </div>
+      <QrCode text={url} label="QR Code para entrar na sala" />
       <BackButton onClick={onExit} />
     </main>
   )
