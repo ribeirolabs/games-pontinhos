@@ -48,9 +48,8 @@ npm run dev:server   # rooms on this computer, beside `npm run dev`. Needs dist/
 Every push to `main` is tested, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 Pages must use "GitHub Actions" as its source (Settings > Pages).
 
-The room server is separate. The `pontinhos` Worker serves the rooms and its own copy of the game:
+The room server is the `pontinhos` Cloudflare Worker, at https://pontinhos.ribeirolabs.games. It also serves its own copy of the game. Cloudflare publishes it on every push to `main`, with build command `npm run build` and deploy command `npx wrangler deploy`. By hand: `npx wrangler login`, `npm run build` and `npx wrangler deploy`.
 
-1. In the Cloudflare dashboard, create a Worker named `pontinhos` from this repository, with build command `npm run build` and deploy command `npx wrangler deploy`. Every push to `main` then publishes it. By hand: `npx wrangler login`, `npm run build` and `npx wrangler deploy`.
-2. To turn on online play in the GitHub Pages copy too, set the `VITE_SERVER_URL` Actions variable to the Worker's address (Settings > Secrets and variables > Actions > Variables) and run the deploy workflow again. While it is empty, that copy hides the online button.
+The GitHub Pages copy uses the same rooms, through `VITE_SERVER_URL` in `deploy.yml`. Without that address it hides the online button.
 
 Other sites that use the rooms must be in `ALLOWED_ORIGINS` in `wrangler.jsonc`.

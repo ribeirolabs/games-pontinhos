@@ -21,11 +21,10 @@ jobs:
       - name: Install dependencies
         run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm test
-      # The room server's address, from Settings > Secrets and variables > Actions > Variables.
-      # While it is empty, this copy hides the online button and plays on one tablet only.
+      # The room server's address. It is public, not a secret. Empty hides the online button.
       - run: npm run build
         env:
-          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
+          VITE_SERVER_URL: https://pontinhos.ribeirolabs.games
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
