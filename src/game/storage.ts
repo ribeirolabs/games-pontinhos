@@ -1,6 +1,7 @@
 import { COLORS, INITIAL_PLAYERS, type Player, type Players } from './players.ts'
 
 const KEY = 'pontinhos:players'
+const ONLINE_KEY = 'pontinhos:online'
 const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/
 
 export const serializePlayers = (players: Players) =>
@@ -38,6 +39,24 @@ export function loadPlayers(): Players {
 export function savePlayers(players: Players) {
   try {
     localStorage.setItem(KEY, serializePlayers(players))
+  } catch {
+    // See above.
+  }
+}
+
+/** Who this device plays as online. Until it is saved, the first player of the shared tablet. */
+export function loadOnlinePlayer(): Player {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(ONLINE_KEY) ?? 'null')
+    return parsePlayer(saved) ?? loadPlayers()[0]
+  } catch {
+    return loadPlayers()[0]
+  }
+}
+
+export function saveOnlinePlayer({ drawing, color }: Player) {
+  try {
+    localStorage.setItem(ONLINE_KEY, JSON.stringify({ drawing, color: color.name }))
   } catch {
     // See above.
   }

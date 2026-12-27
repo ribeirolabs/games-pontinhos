@@ -7,11 +7,13 @@ import { colorVars } from '../style.ts'
 interface PodiumScreenProps {
   players: Players
   scores: readonly [number, number]
-  onChangePlayers: () => void
-  onPlayAgain: () => void
+  leaveLabel: string
+  onLeave: () => void
+  /** Missing while there is nobody to play with. */
+  onPlayAgain?: (() => void) | undefined
 }
 
-export function PodiumScreen({ players, scores, onChangePlayers, onPlayAgain }: PodiumScreenProps) {
+export function PodiumScreen({ players, scores, leaveLabel, onLeave, onPlayAgain }: PodiumScreenProps) {
   const tie = scores[0] === scores[1]
   const order: readonly PlayerIndex[] = scores[1] > scores[0] ? [1, 0] : [0, 1]
   const winner = order[0]!
@@ -39,10 +41,10 @@ export function PodiumScreen({ players, scores, onChangePlayers, onPlayAgain }: 
         })}
       </div>
       <div className="podium-actions">
-        <button type="button" className="button button-secondary" onClick={onChangePlayers}>
-          Trocar jogadores
+        <button type="button" className="button button-secondary" onClick={onLeave}>
+          {leaveLabel}
         </button>
-        <button type="button" className="button button-primary" onClick={onPlayAgain}>
+        <button type="button" className="button button-primary" disabled={!onPlayAgain} onClick={onPlayAgain}>
           Jogar de novo
         </button>
       </div>

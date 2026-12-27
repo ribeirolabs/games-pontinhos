@@ -553,6 +553,147 @@ button:disabled {
   font-size: 3rem;
 }
 
+/* Online */
+
+.start-actions {
+  display: flex;
+  gap: 2.4rem;
+}
+
+.online {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.room-door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.6rem;
+}
+
+.room-or,
+.room-problem {
+  font-size: 2.4rem;
+}
+
+.room-problem {
+  min-height: 2.4rem;
+  margin: 0;
+}
+
+.room-form {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.room-form .button {
+  padding: 0 4rem;
+}
+
+.room-input {
+  width: 21rem;
+  height: 10.4rem;
+  padding: 0;
+  border: 0.6rem solid var(--line-active);
+  border-radius: 2.4rem;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 5rem;
+  font-weight: 800;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.room-input::placeholder {
+  color: var(--line-active);
+}
+
+.lobby,
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.4rem;
+}
+
+.lobby {
+  background: var(--tint);
+}
+
+.message p {
+  margin: 0;
+  font-size: 3.6rem;
+}
+
+.message .back {
+  background: var(--grey);
+}
+
+.lobby-players {
+  display: flex;
+  gap: 8rem;
+}
+
+.lobby-players .initial-box {
+  width: 18rem;
+  height: 18rem;
+}
+
+.lobby-players .is-empty {
+  border-color: var(--line-active);
+  color: var(--line-active);
+  font-size: 9.6rem;
+  font-weight: 800;
+}
+
+.lobby-status {
+  margin: 0;
+  color: var(--ink);
+  font-size: 3rem;
+}
+
+.lobby-code {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.lobby-code span {
+  display: grid;
+  place-items: center;
+  width: 11.2rem;
+  height: 11.2rem;
+  border-radius: 2rem;
+  background: #ffffff;
+  font-size: 7.2rem;
+  font-weight: 800;
+}
+
+.side-me {
+  margin-top: 1.2rem;
+  color: var(--ink);
+  font-size: 2.4rem;
+}
+
+.notice {
+  position: absolute;
+  top: 1.6rem;
+  left: 50%;
+  margin: 0;
+  padding: 1.6rem 3.2rem;
+  border-radius: 3rem;
+  background: var(--dark);
+  color: #ffffff;
+  font-size: 2.4rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

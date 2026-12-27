@@ -21,7 +21,11 @@ jobs:
       - name: Install dependencies
         run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm test
+      # The room server's address, from Settings > Secrets and variables > Actions > Variables.
+      # While it is empty, this copy hides the online button and plays on one tablet only.
       - run: npm run build
+        env:
+          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
