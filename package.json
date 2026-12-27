@@ -3,9 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": {
-    "node": ">=22.19"
-  },
+  "engines": { "node": ">=22.19" },
   "scripts": {
     "dev": "vite --host",
     "dev:server": "wrangler dev --var ALLOWED_ORIGINS:*",
