@@ -11,7 +11,7 @@ import { RoomScreen } from './RoomScreen.tsx'
 
 const CODE_LENGTH = 4
 
-/** Draws this device's player, then makes a room or enters one. */
+/** Draws this device's player, then enters a room or makes one. */
 export function OnlineScreen({ onExit }: { onExit: () => void }) {
   const [me, setMe] = useState(loadOnlinePlayer)
   const [code, setCode] = useState(roomInAddress)
@@ -71,14 +71,7 @@ export function OnlineScreen({ onExit }: { onExit: () => void }) {
         <Swatches color={me.color} onPick={(color) => setMe((current) => ({ ...current, color }))} />
       </section>
       <section className="room-door">
-        {!invited && (
-          <>
-            <button type="button" className="button button-primary" disabled={!ready} onClick={create}>
-              Criar sala
-            </button>
-            <span className="room-or">ou entre com o código</span>
-          </>
-        )}
+        <span className="room-or">Entre com o código da sala</span>
         <form
           className="room-form"
           onSubmit={(event) => {
@@ -98,14 +91,18 @@ export function OnlineScreen({ onExit }: { onExit: () => void }) {
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
           />
-          <button
-            type="submit"
-            className={`button ${invited ? 'button-primary' : 'button-secondary'}`}
-            disabled={!ready || code.length !== CODE_LENGTH}
-          >
+          <button type="submit" className="button button-primary" disabled={!ready || code.length !== CODE_LENGTH}>
             Entrar
           </button>
         </form>
+        {!invited && (
+          <>
+            <span className="room-or">ou</span>
+            <button type="button" className="button button-secondary" disabled={!ready} onClick={create}>
+              Criar sala
+            </button>
+          </>
+        )}
         <p className="room-problem" role="status">
           {problem || (me.drawing ? '' : 'Desenhe sua inicial para jogar')}
         </p>
