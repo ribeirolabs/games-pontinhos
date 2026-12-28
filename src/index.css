@@ -870,17 +870,23 @@ button:disabled {
     grid-area: initial;
     width: calc(13 * var(--hud));
     height: calc(13 * var(--hud));
-    margin: 0 1.8rem 0 4.4rem;
+    margin: 0 3.2rem 0 4.4rem;
   }
 
   .side-1 .side-initial {
-    margin: 0 4.4rem 0 1.8rem;
+    margin: 0 4.4rem 0 3.2rem;
   }
 
   .side-score,
   .side-me {
     grid-area: score;
+    justify-self: start;
     margin: 0;
+  }
+
+  .side-1 .side-score,
+  .side-1 .side-me {
+    justify-self: end;
   }
 
   .side-score {
