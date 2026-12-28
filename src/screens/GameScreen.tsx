@@ -3,6 +3,7 @@ import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Dice } from '../components/Dice.tsx'
 import { Initial } from '../components/Initial.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import { useDiceRoll } from '../components/useDiceRoll.ts'
 import { boxesClosedBy, canDraw, readBoard, type GameState, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
@@ -43,6 +44,7 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
 
   return (
     <main className="screen game" style={colorVars(players[game.current].color)}>
+      <PageColor color={players[game.current].color.tint} />
       <Board board={board} players={players} active={myTurn && !rolling && canDraw(game)} onDraw={draw} />
       {([0, 1] as const).map((index) => {
         const { drawing, color } = players[index]

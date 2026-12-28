@@ -1,5 +1,6 @@
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Initial } from '../components/Initial.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import type { PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
 import { colorVars } from '../style.ts'
@@ -20,6 +21,7 @@ export function PodiumScreen({ players, scores, leaveLabel, onLeave, onPlayAgain
 
   return (
     <main className={`screen podium${tie ? ' is-tie' : ''}`} style={colorVars(players[winner].color)}>
+      <PageColor color={tie ? '#f3f4f7' : players[winner].color.tint} />
       <div className="podium-steps">
         {order.map((index, position) => {
           const first = tie || position === 0
