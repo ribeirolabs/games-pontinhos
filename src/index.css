@@ -725,7 +725,9 @@ button:disabled {
 }
 
 .side-away {
+  margin-top: 1.2rem;
   padding: 0.8rem 1.6rem;
+  font-size: 2.4rem;
   border-radius: 2.4rem;
   background: var(--dark);
   color: #ffffff;
@@ -871,7 +873,7 @@ button:disabled {
   .side {
     position: static;
     display: grid;
-    grid-template-areas: 'initial score' 'turn turn';
+    grid-template-areas: 'drawing score' 'turn turn';
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: calc(13 * var(--hud)) calc(27.2 * var(--hud));
     align-content: space-evenly;
@@ -884,12 +886,12 @@ button:disabled {
 
   /* Initials on the outside, in line with the board, and scores on the inside. */
   .side-1 {
-    grid-template-areas: 'score initial' 'turn turn';
+    grid-template-areas: 'score drawing' 'turn turn';
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .side-initial {
-    grid-area: initial;
+    grid-area: drawing;
     width: calc(13 * var(--hud));
     height: calc(13 * var(--hud));
     margin: 0 3.2rem 0 4.4rem;
@@ -924,9 +926,18 @@ button:disabled {
     font-size: calc(3 * var(--hud));
   }
 
-  /* Low enough to fit under the score. */
+  /* Under the drawing, in the space above the dice's row, so nothing moves when it appears. */
   .side-away {
-    padding: 0.2rem 1.2rem;
+    grid-area: drawing;
+    align-self: end;
+    /* 2rem less than the drawing's margins: it can be wider than the drawing on small screens. */
+    margin: 0 2.2rem 0 3.4rem;
+    font-size: calc(2.6 * var(--hud));
+    transform: translateY(calc(100% + 1.8rem));
+  }
+
+  .side-1 .side-away {
+    margin: 0 3.4rem 0 2.2rem;
   }
 
   /* One dice for both players: each side is half of the screen, so this is its middle. */

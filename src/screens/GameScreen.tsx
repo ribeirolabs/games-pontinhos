@@ -63,7 +63,7 @@ export function GameScreen({ game, players, me, away, paused = false, notice, on
             </span>
             {me === index && <span className="side-me">Você</span>}
             {away === index && (
-              <span className="side-me side-away" role="status">
+              <span className="side-away" role="status">
                 Ausente
               </span>
             )}
