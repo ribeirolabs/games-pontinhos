@@ -1,5 +1,6 @@
 import { BackButton } from '../components/BackButton.tsx'
 import { InitialPad } from '../components/InitialPad.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import { Swatches } from '../components/Swatches.tsx'
 import { otherPlayer, type PlayerIndex } from '../game/engine.ts'
 import type { Player, Players } from '../game/players.ts'
@@ -23,6 +24,7 @@ export function PlayersScreen({ players, onChange, onBack, onPlay }: PlayersScre
 
   return (
     <main className="screen players">
+      <PageColor color={players[0].color.tint} />
       {([0, 1] as const).map((index) => {
         const player = players[index]
         const taken = players[otherPlayer(index)].color

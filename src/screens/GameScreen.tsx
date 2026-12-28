@@ -3,6 +3,7 @@ import { Board } from '../components/Board.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Dice } from '../components/Dice.tsx'
 import { Initial } from '../components/Initial.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import { useDiceRoll } from '../components/useDiceRoll.ts'
 import { boxesClosedBy, canDraw, readBoard, type GameState, type PlayerIndex } from '../game/engine.ts'
 import type { Players } from '../game/players.ts'
@@ -84,6 +85,7 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
           {notice}
         </p>
       )}
+      <PageColor color={players[game.current].color.tint} />
       <button
         type="button"
         className={`exit${confirmingExit ? ' is-confirming' : ''}`}

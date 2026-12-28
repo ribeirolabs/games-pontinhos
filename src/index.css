@@ -826,12 +826,16 @@ button:disabled {
     transform: none;
   }
 
-  /* The board on top, each player in half of the space below it. */
+  /*
+   * The board on top, each player in half of the space below it. What is below the board
+   * is measured in --hud, which grows on tall phones until the players fill the width.
+   */
   .game {
+    --hud: clamp(1rem, (100dvh - var(--safe-top) - var(--safe-bottom) - 80rem) / 49, 1.36rem);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
-    padding: calc(11.2rem + var(--safe-top)) 0 var(--safe-bottom);
+    padding: calc(2.4rem + var(--safe-top)) 0 var(--safe-bottom);
   }
 
   .board {
@@ -845,10 +849,10 @@ button:disabled {
   .side {
     position: static;
     display: grid;
-    grid-template-columns: 12.4rem 11.6rem;
-    grid-template-rows: 12.4rem 25.2rem;
-    gap: 2.4rem 2.8rem;
-    place-content: center;
+    grid-template-areas: 'initial score' 'turn turn';
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: calc(13 * var(--hud)) calc(27.2 * var(--hud));
+    align-content: space-evenly;
     place-items: center;
     width: auto;
     height: auto;
@@ -856,10 +860,37 @@ button:disabled {
     transform: none;
   }
 
+  /* Initials on the outside, in line with the board, and scores on the inside. */
+  .side-1 {
+    grid-template-areas: 'score initial' 'turn turn';
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .side-initial {
+    grid-area: initial;
+    width: calc(13 * var(--hud));
+    height: calc(13 * var(--hud));
+    margin: 0 3.2rem 0 4.4rem;
+  }
+
+  .side-1 .side-initial {
+    margin: 0 4.4rem 0 3.2rem;
+  }
+
   .side-score,
   .side-me {
-    grid-area: 1 / 2;
+    grid-area: score;
+    justify-self: start;
     margin: 0;
+  }
+
+  .side-1 .side-score,
+  .side-1 .side-me {
+    justify-self: end;
+  }
+
+  .side-score {
+    font-size: calc(7.8 * var(--hud));
   }
 
   .side-score:has(+ .side-me) {
@@ -868,15 +899,15 @@ button:disabled {
 
   .side-me {
     align-self: end;
-    font-size: 2.8rem;
+    font-size: calc(3 * var(--hud));
   }
 
   /* One dice for both players: each side is half of the screen, so this is its middle. */
   .turn {
     position: relative;
     left: 25vw;
-    grid-column: 1 / -1;
-    gap: 2.4rem;
+    grid-area: turn;
+    gap: calc(2.4 * var(--hud));
     margin: 0;
   }
 
@@ -884,34 +915,43 @@ button:disabled {
     left: -25vw;
   }
 
+  .dice {
+    gap: calc(1.2 * var(--hud));
+    width: calc(20 * var(--hud));
+    height: calc(20 * var(--hud));
+    padding: calc(3.1 * var(--hud));
+    border-radius: calc(4.2 * var(--hud));
+  }
+
+  .pip {
+    width: calc(3.8 * var(--hud));
+    height: calc(3.8 * var(--hud));
+  }
+
   .turn-lines {
-    font-size: 3.2rem;
+    gap: calc(1.2 * var(--hud));
+    height: calc(4.8 * var(--hud));
+    font-size: calc(3.2 * var(--hud));
+  }
+
+  .stroke {
+    width: calc(1.2 * var(--hud));
+    height: calc(4.8 * var(--hud));
   }
 
   .exit {
-    top: calc(2.2rem + var(--safe-top));
-    bottom: auto;
+    bottom: calc(2.4rem + var(--safe-bottom));
     height: 7.2rem;
     padding: 0 2.8rem;
     border-radius: 3.6rem;
     font-size: 2.6rem;
   }
 
-  /* Beside the exit button, even while it asks to confirm. */
+  /* On the board's top edge, clear of the first line. */
   .notice {
-    top: calc(1.4rem + var(--safe-top));
-    right: 2.4rem;
-    left: 26rem;
-    display: grid;
-    place-items: center;
-    height: 8.8rem;
-    padding: 0 2.4rem;
+    top: calc(0.7rem + var(--safe-top));
+    padding: 1.2rem 2.4rem;
     font-size: 2.6rem;
-    line-height: 1.2;
-    text-align: center;
-    text-wrap: balance;
-    white-space: normal;
-    transform: none;
   }
 
   .podium-actions {
