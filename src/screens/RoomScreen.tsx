@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BackButton } from '../components/BackButton.tsx'
 import { CornerDots } from '../components/CornerDots.tsx'
 import { Initial } from '../components/Initial.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import { otherPlayer, readBoard, type PlayerIndex } from '../game/engine.ts'
 import { COLORS, INITIAL_PLAYERS, type Player, type Players } from '../game/players.ts'
 import { packDrawing, unpackDrawing } from '../online/drawingImage.ts'
@@ -72,6 +73,7 @@ export function RoomScreen({ code, me, onExit, onProblem }: RoomScreenProps) {
   if (link === 'closed' && reason === 'elsewhere') {
     return (
       <main className="screen message">
+        <PageColor color="#ffffff" />
         <p>{problemText(reason)}</p>
         <button type="button" className="button button-primary" onClick={retry}>
           Jogar aqui
@@ -159,6 +161,7 @@ function Lobby({ code, me, lost, onExit }: LobbyProps) {
 
   return (
     <main className="screen lobby" style={colorVars(me.color)}>
+      <PageColor color={me.color.tint} />
       <div className="lobby-room">
         <div className="lobby-players">
           <div className="initial-box">

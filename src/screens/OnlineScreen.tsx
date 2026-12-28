@@ -2,6 +2,7 @@ import { newRoom, savedName } from '@ribeirolabs/multiplayer/client'
 import { useEffect, useState } from 'react'
 import { BackButton } from '../components/BackButton.tsx'
 import { InitialPad } from '../components/InitialPad.tsx'
+import { PageColor } from '../components/PageColor.tsx'
 import { Swatches } from '../components/Swatches.tsx'
 import { loadOnlinePlayer, saveOnlinePlayer } from '../game/storage.ts'
 import { putRoomInAddress, roomInAddress, SERVER } from '../online/link.ts'
@@ -61,6 +62,7 @@ export function OnlineScreen({ onExit }: { onExit: () => void }) {
   const ready = me.drawing !== '' && !creating
   return (
     <main className="screen online">
+      <PageColor color={me.color.tint} />
       <section className="player-setup" style={colorVars(me.color)}>
         <InitialPad
           label="Desenho da sua inicial"
