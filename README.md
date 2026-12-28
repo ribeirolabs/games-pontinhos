@@ -18,7 +18,7 @@ Each player draws their initial by hand. Drawings (PNG) and colors are kept in t
 
 One player makes a room and shares its link, QR code or 4-character code. The match starts by itself when the other player enters. The room server rolls the dice and checks every line, using the same rules as the shared tablet.
 
-If someone loses the signal or closes the page, the match waits, and opening the link again brings them back. A room closes 30 minutes after everyone is gone.
+If someone loses the signal or closes the page, the match pauses with that player marked as away, and opening the link again brings them back. A room closes 30 minutes after everyone is gone.
 
 Rooms come from [@ribeirolabs/multiplayer](https://github.com/ribeirolabs/multiplayer), on a Cloudflare Worker with one Durable Object per room.
 

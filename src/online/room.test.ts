@@ -120,6 +120,19 @@ test('someone who loses the signal comes back to the same match', () => {
   assert.equal(t.state.game.moves.length, 2)
 })
 
+test('nobody can play while the other player is away', () => {
+  const t = playing()
+  t.act('1', { type: 'roll' })
+  t.drop('2')
+  t.wait()
+  assert.equal(t.state.people[1]!.away, true)
+  t.act('1', { type: 'draw', edge: 'h0-0' })
+  assert.equal(t.state.game.moves.length, 0)
+  t.join('t2')
+  t.act('1', { type: 'draw', edge: 'h0-0' })
+  assert.equal(t.state.game.moves.length, 1)
+})
+
 test('nobody can be put out of a running match', () => {
   const t = playing()
   assert.deepEqual(t.post('1', { type: 'remove', seat: '2' }), { type: 'refused', reason: 'playing' })

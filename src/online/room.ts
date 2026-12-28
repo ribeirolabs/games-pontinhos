@@ -93,7 +93,8 @@ export const room: Game<RoomState, RoomAction, RoomState> = {
       }
       case 'roll':
       case 'draw': {
-        if (!myTurn) return state
+        // The match is paused until everyone is back.
+        if (!myTurn || state.people.some((person) => person.away)) return state
         const game = gameReducer(
           state.game,
           action.type === 'roll' ? { type: 'roll', value: rollDice(env.random) } : action,
@@ -114,7 +115,7 @@ export const room: Game<RoomState, RoomAction, RoomState> = {
       case 'joined':
         if (state.phase !== 'lobby') return { refused: 'playing' }
         return { ...state, people: [...state.people, { id, drawing: '', color: COLORS[0]!.name, away: false }] }
-      // With only two players there is nobody to pass the turn to, so the match waits.
+      // The match waits for whoever is away: see 'roll' and 'draw'.
       case 'away':
       case 'back':
         return {

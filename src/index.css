@@ -421,7 +421,6 @@ button:disabled {
   padding: 2.6rem;
   border-radius: 3.6rem;
   background: #ffffff;
-  transition: transform 0.12s;
 }
 
 .dice.is-waiting {
@@ -709,6 +708,31 @@ button:disabled {
   font-size: 2.4rem;
 }
 
+/* Someone left: their side fades, all but the mark that says so, and the dice rests. */
+.side-initial,
+.side-score {
+  transition: opacity 0.3s;
+}
+
+.dice {
+  transition: opacity 0.3s, transform 0.12s;
+}
+
+.is-away .side-initial,
+.is-away .side-score,
+.is-paused .dice {
+  opacity: 0.35;
+}
+
+.side-away {
+  margin-top: 1.2rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 2.4rem;
+  border-radius: 2.4rem;
+  background: var(--dark);
+  color: #ffffff;
+}
+
 .notice {
   position: absolute;
   top: 1.6rem;
@@ -849,7 +873,7 @@ button:disabled {
   .side {
     position: static;
     display: grid;
-    grid-template-areas: 'initial score' 'turn turn';
+    grid-template-areas: 'drawing score' 'turn turn';
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: calc(13 * var(--hud)) calc(27.2 * var(--hud));
     align-content: space-evenly;
@@ -862,12 +886,12 @@ button:disabled {
 
   /* Initials on the outside, in line with the board, and scores on the inside. */
   .side-1 {
-    grid-template-areas: 'score initial' 'turn turn';
+    grid-template-areas: 'score drawing' 'turn turn';
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .side-initial {
-    grid-area: initial;
+    grid-area: drawing;
     width: calc(13 * var(--hud));
     height: calc(13 * var(--hud));
     margin: 0 3.2rem 0 4.4rem;
@@ -877,15 +901,13 @@ button:disabled {
     margin: 0 4.4rem 0 3.2rem;
   }
 
-  .side-score,
-  .side-me {
+  .side-score {
     grid-area: score;
     justify-self: start;
     margin: 0;
   }
 
-  .side-1 .side-score,
-  .side-1 .side-me {
+  .side-1 .side-score {
     justify-self: end;
   }
 
@@ -893,13 +915,25 @@ button:disabled {
     font-size: calc(7.8 * var(--hud));
   }
 
-  .side-score:has(+ .side-me) {
-    align-self: start;
+  /* Under the drawing, in the space above the dice's row, so the scores stay level. */
+  .side-me,
+  .side-away {
+    grid-area: drawing;
+    align-self: end;
+    /* 2rem less than the drawing's margins: it can be wider than the drawing on small screens. */
+    margin: 0 2.2rem 0 3.4rem;
+    font-size: calc(2.6 * var(--hud));
+    transform: translateY(calc(100% + 1.8rem));
   }
 
+  .side-1 .side-me,
+  .side-1 .side-away {
+    margin: 0 3.4rem 0 2.2rem;
+  }
+
+  /* The same height as the away mark, so both texts are level. */
   .side-me {
-    align-self: end;
-    font-size: calc(3 * var(--hud));
+    padding: 0.8rem 0;
   }
 
   /* One dice for both players: each side is half of the screen, so this is its middle. */
