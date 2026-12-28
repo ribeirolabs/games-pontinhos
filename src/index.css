@@ -833,7 +833,7 @@ button:disabled {
   .game {
     --hud: clamp(1rem, (100dvh - var(--safe-top) - var(--safe-bottom) - 80rem) / 49, 1.36rem);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
     padding: calc(2.4rem + var(--safe-top)) 0 var(--safe-bottom);
   }
@@ -850,7 +850,7 @@ button:disabled {
     position: static;
     display: grid;
     grid-template-areas: 'initial score' 'turn turn';
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: calc(13 * var(--hud)) calc(27.2 * var(--hud));
     align-content: space-evenly;
     place-items: center;
@@ -863,7 +863,7 @@ button:disabled {
   /* Initials on the outside, in line with the board, and scores on the inside. */
   .side-1 {
     grid-template-areas: 'score initial' 'turn turn';
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .side-initial {
