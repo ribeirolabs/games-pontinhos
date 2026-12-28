@@ -44,7 +44,6 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
 
   return (
     <main className="screen game" style={colorVars(players[game.current].color)}>
-      <PageColor color={players[game.current].color.tint} />
       <Board board={board} players={players} active={myTurn && !rolling && canDraw(game)} onDraw={draw} />
       {([0, 1] as const).map((index) => {
         const { drawing, color } = players[index]
@@ -86,6 +85,7 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
           {notice}
         </p>
       )}
+      <PageColor color={players[game.current].color.tint} />
       <button
         type="button"
         className={`exit${confirmingExit ? ' is-confirming' : ''}`}
