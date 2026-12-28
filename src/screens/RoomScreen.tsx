@@ -87,6 +87,7 @@ export function RoomScreen({ code, me, onExit, onProblem }: RoomScreenProps) {
 
   const meIndex = myIndex as PlayerIndex
   const other = view.people[otherPlayer(meIndex)]
+  const online = link === 'open'
   const otherHere = !other?.away && (room?.seats.find((seat) => seat.id === other?.id)?.connected ?? false)
 
   if (over) {
@@ -96,7 +97,7 @@ export function RoomScreen({ code, me, onExit, onProblem }: RoomScreenProps) {
         scores={readBoard(view.game.moves).scores}
         leaveLabel="Sair"
         onLeave={exit}
-        onPlayAgain={otherHere && link === 'open' ? () => send({ type: 'again' }) : undefined}
+        onPlayAgain={otherHere && online ? () => send({ type: 'again' }) : undefined}
       />
     )
   }
@@ -106,13 +107,10 @@ export function RoomScreen({ code, me, onExit, onProblem }: RoomScreenProps) {
       game={view.game}
       players={players}
       me={meIndex}
-      notice={
-        link !== 'open'
-          ? 'Sem conexão. Tentando de novo…'
-          : otherHere
-            ? undefined
-            : 'O outro jogador saiu. Esperando ele voltar…'
-      }
+      // Without a signal, this device can't tell who else is there.
+      away={online && !otherHere ? otherPlayer(meIndex) : undefined}
+      paused={!online || !otherHere}
+      notice={online ? undefined : 'Sem conexão. Tentando de novo…'}
       onRoll={() => send({ type: 'roll' })}
       onDraw={(edge) => send({ type: 'draw', edge })}
       onExit={exit}

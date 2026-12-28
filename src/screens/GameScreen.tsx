@@ -14,6 +14,10 @@ interface GameScreenProps {
   players: Players
   /** The player on this device, or null when both share it. */
   me: PlayerIndex | null
+  /** The player who left or lost the signal. */
+  away?: PlayerIndex | undefined
+  /** Nobody can play for now: someone is away, or this device lost the signal. */
+  paused?: boolean
   /** Something the players should know, such as a lost signal. */
   notice?: string | undefined
   onRoll: () => void
@@ -21,11 +25,12 @@ interface GameScreenProps {
   onExit: () => void
 }
 
-export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }: GameScreenProps) {
+export function GameScreen({ game, players, me, away, paused = false, notice, onRoll, onDraw, onExit }: GameScreenProps) {
   const [confirmingExit, setConfirmingExit] = useState(false)
   const board = useMemo(() => readBoard(game.moves), [game.moves])
   const { face, shake, rolling } = useDiceRoll(game.dice)
   const myTurn = me === null || me === game.current
+  const canPlay = myTurn && !paused
   useMoveSounds(game)
 
   const roll = () => {
@@ -33,7 +38,7 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
     onRoll()
   }
 
-  const canRoll = myTurn && game.dice === null
+  const canRoll = canPlay && game.dice === null
   useSpaceKey(canRoll, roll)
 
   const draw = (edge: string) => {
@@ -42,12 +47,12 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
   }
 
   return (
-    <main className="screen game" style={colorVars(players[game.current].color)}>
-      <Board board={board} players={players} active={myTurn && !rolling && canDraw(game)} onDraw={draw} />
+    <main className={`screen game${paused ? ' is-paused' : ''}`} style={colorVars(players[game.current].color)}>
+      <Board board={board} players={players} active={canPlay && !rolling && canDraw(game)} onDraw={draw} />
       {([0, 1] as const).map((index) => {
         const { drawing, color } = players[index]
         return (
-          <section key={index} className={`side side-${index}`} style={colorVars(color)}>
+          <section key={index} className={`side side-${index}${away === index ? ' is-away' : ''}`} style={colorVars(color)}>
             <div className="initial-box side-initial">
               <Initial drawing={drawing} />
               <CornerDots />
@@ -56,6 +61,11 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
               {board.scores[index]}
             </span>
             {me === index && <span className="side-me">Você</span>}
+            {away === index && (
+              <span className="side-me side-away" role="status">
+                Ausente
+              </span>
+            )}
             {game.current === index && (
               <div className="turn">
                 <Dice
@@ -66,13 +76,15 @@ export function GameScreen({ game, players, me, notice, onRoll, onDraw, onExit }
                   onRoll={roll}
                 />
                 <div className="turn-lines">
-                  {game.dice === null || rolling
-                    ? myTurn
-                      ? 'Jogue o dado'
-                      : 'Espere a vez'
-                    : Array.from({ length: game.quota }, (_, i) => (
-                        <span key={i} className={i < game.quota - game.drawn ? 'stroke is-left' : 'stroke'} />
-                      ))}
+                  {paused
+                    ? 'Jogo pausado'
+                    : game.dice === null || rolling
+                      ? myTurn
+                        ? 'Jogue o dado'
+                        : 'Espere a vez'
+                      : Array.from({ length: game.quota }, (_, i) => (
+                          <span key={i} className={i < game.quota - game.drawn ? 'stroke is-left' : 'stroke'} />
+                        ))}
                 </div>
               </div>
             )}
